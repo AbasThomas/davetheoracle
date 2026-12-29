@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro'; import Lines from '../../components/Lines.astro';
+import { bio } from '../../lib/bio'; import { date, press, releases } from '../../lib/site';
+const P = await press(), R = await releases();
+---
+<Base title="Press" page="press" tone="light" description="Press coverage, biography, fact sheet and downloads for journalists writing about DaveTheOracle.">
+  <section class="page-head pad" data-theme="light"><Lines as="h1" class="h0">Press</Lines></section>
+  <section class="coverage pad" data-theme="light"><ul>{P.map((p) => <li><a href={p.url} target="_blank" rel="noopener"><span class="cov-who">{p.outlet}</span><span class="cov-what"><b>{p.title}</b><span>{p.summary}</span></span><span class="cov-meta">{p.kind}<br />{date(p.date)}</span></a></li>)}</ul></section>
+  <section class="kit pad" data-theme="dark" id="kit">
+    <Lines class="h1">Press kit</Lines>
+    <div class="kit-grid">
+      <div class="kit-bio"><div class="seg" role="tablist" aria-label="Biography length" data-tabs>{(['short', 'long'] as const).map((k, i) => <button role="tab" id={`t-${k}`} aria-controls={`bio-${k}`} aria-selected={i === 0 ? 'true' : 'false'}>{k === 'short' ? 'Short biography' : 'Full biography'}</button>)}</div>
+        <div id="bio-short" role="tabpanel" aria-labelledby="t-short"><p>{bio.short}</p></div><div id="bio-long" role="tabpanel" aria-labelledby="t-long" hidden>{bio.long.map((p) => <p>{p}</p>)}</div>
+        <button class="btn" data-copy data-magnet><span>Copy biography</span></button></div>
+      <dl class="facts">{bio.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}<div><dt>Releases</dt><dd>{R.length} since 2021</dd></div></dl>
+    </div>
+    <ul class="files"><li><a href="/press/davetheoracle-biography.txt" download>Biography and facts<span>Text</span></a></li><li><a href="/press/davetheoracle-discography.csv" download>Discography with credits<span>Spreadsheet</span></a></li><li><a href="/contact?for=press">Press photographs<span>On request</span></a></li></ul>
+  </section>
+  <section class="closer pad" data-theme="light"><Lines class="h1">Interviews and image requests.</Lines><a class="btn" href="/contact?for=press" data-magnet>Contact press</a></section>
+</Base>

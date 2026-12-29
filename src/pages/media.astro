@@ -1,0 +1,16 @@
+---
+import { Image, getImage } from 'astro:assets'; import { photographs } from '../lib/dave';
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import VideoTile from '../components/VideoTile.astro';
+import { archive, releases, videos } from '../lib/site';
+const shots = await Promise.all(photographs.map(async (p) => ({ ...p, full: (await getImage({ src: p.image, format: 'webp', quality: 90 })).src })));
+const V = await videos(), R = await releases(), P = archive(), kinds = [...new Set(V.map((v) => v.kind))], plural: Record<string, string> = { 'Music video': 'Music videos', Visualiser: 'Visualisers', Live: 'Live', Interview: 'Interviews' };
+---
+<Base title="Media" page="media" description="Music videos, visualisers, live sessions and interviews with DaveTheOracle.">
+  <section class="wall" data-theme="black" data-place="night" aria-label="Photographs">
+    <h1 class="wall-word gothic" data-letters data-open-word>Media</h1>
+    <div class="panels" data-panels>{shots.map((p, i) => <button class={i === 0 ? 'on' : undefined} data-photo={p.full} data-title={p.name} aria-label={`View photograph: ${p.alt}`} data-cursor="View"><Image src={p.image} alt="" widths={[600, 900, 1200]} sizes="(min-width: 700px) 60vw, 100vw" style={`object-position:${p.at}`} loading="eager" quality={86} /></button>)}</div>
+  </section>
+  <div class="bar-tools pad films-top" data-theme="night"><Head size="h1">Films</Head><div class="tools"><div class="seg" role="group" aria-label="Show" data-filter><button aria-pressed="true" data-k="all">All<sup>{V.length}</sup></button>{kinds.map((k) => <button aria-pressed="false" data-k={k}>{plural[k]}<sup>{V.filter((v) => v.kind === k).length}</sup></button>)}</div></div></div>
+  <section class="gallery pad" id="shelf" data-theme="night">{V.map((v, i) => <VideoTile i={i} video={v} release={R.find((r) => r.id === v.release)} class="rel" />)}</section>
+  <section class="photos pad" data-theme="pale">{P.length > 0 && <><Head size="h2">More photographs</Head><div class="photo-grid">{P.map((p) => <figure data-expose><Image src={p.image} alt={p.name} widths={[600, 1200, 1800]} sizes="(min-width: 900px) 45vw, 100vw" /></figure>)}</div></>}<div class="photo-ask"><Head size="h2">Need images for a story or a poster?</Head><a class="btn" href="/contact?for=press" data-magnet>Request images</a></div></section>
+</Base>

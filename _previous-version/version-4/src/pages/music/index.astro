@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro'; import Sleeve from '../../components/Sleeve.astro'; import Lines from '../../components/Lines.astro'; import PlayButton from '../../components/PlayButton.astro';
+import { appearances, date, list, releases } from '../../lib/site';
+const R = await releases(), A = await appearances(), kinds = (['Album', 'EP', 'Single', 'Feature'] as const).filter((k) => R.some((r) => r.type === k)), plural = { Album: 'Albums', EP: 'EPs', Single: 'Singles', Feature: 'Features' };
+---
+<Base title="Music" page="music" description={`The full DaveTheOracle discography: ${R.length} releases since 2021, with previews, credits and streaming links.`}>
+  <section class="open pad" data-theme="dark" data-shot="studio">
+    <Lines as="h1" class="h0">Music</Lines><p class="body" data-late-in>{R.length} releases since 2021, solo and with friends.</p></section>
+  <div class="bar-tools pad solid" data-theme="dark"><div class="tools"><div class="seg" role="group" aria-label="Show" data-filter><button aria-pressed="true" data-k="all">All<sup>{R.length}</sup></button>{kinds.map((k) => <button aria-pressed="false" data-k={k}>{plural[k]}<sup>{R.filter((r) => r.type === k).length}</sup></button>)}</div>
+    <div class="seg" role="group" aria-label="Layout" data-layout><button aria-pressed="true" data-k="sleeves">Sleeves</button><button aria-pressed="false" data-k="list">List</button></div></div></div>
+  <section class="shelf pad solid" id="shelf" data-theme="dark" data-view="sleeves">
+    {R.map((r) => <article class:list={['rel', r.type === 'EP' && 'wide']} data-kind={r.type} data-flip-id={r.id}>
+      <a href={`/music/${r.id}`} data-morph data-cursor="Open" class="rel-art" tabindex="-1" aria-hidden="true"><Sleeve release={r} sizes="(min-width: 900px) 25vw, 50vw" /></a>
+      <div class="rel-text"><h2><a href={`/music/${r.id}`}>{r.title}</a></h2><p>{list(r.artists)}</p><p class="soft">{r.type}<span class="rel-date">, {date(r.date, 'short')}</span></p></div>
+      <PlayButton release={r} bare />
+    </article>)}
+  </section>
+  <section class="also pad solid" data-theme="light">
+    <div class="head"><Lines class="h2">Also appears on</Lines></div>
+    <ul class="plain">{A.map((a) => <li><a href={a.url} target="_blank" rel="noopener"><b>{a.title}</b><span>{list(a.artists)}</span><span>{a.on}</span><time datetime={a.date}>{date(a.date, 'short')}</time></a></li>)}</ul>
+  </section>
+</Base>

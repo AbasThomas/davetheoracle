@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro'; import Lines from '../components/Lines.astro'; import { contacts } from '../lib/site';
+const C = await contacts();
+---
+<Base title="Contact" page="contact" description="Show bookings, management, press, label and partnership enquiries for DaveTheOracle.">
+  <section class="contact pad" data-theme="dark">
+    <Lines as="h1" class="h0">Contact</Lines>
+    <div class="contact-grid">
+      <div class="paths" role="tablist" aria-label="Type of enquiry" aria-orientation="vertical">{C.map((c, i) => <button role="tab" id={`tab-${c.id}`} aria-controls="enquiry" aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-path={JSON.stringify(c)}><b>{c.name}</b><span>{c.line}</span></button>)}</div>
+      <form class="enquiry" id="enquiry" role="tabpanel" aria-labelledby={`tab-${C[0].id}`} novalidate>
+        <div class="fields"></div>
+        <label class="field big"><span>Message</span><textarea name="Message" rows="4" required></textarea></label>
+        <p class="form-note" role="status"></p>
+        <div class="acts"><button class="btn" type="submit" data-magnet><span>Open in email</span></button><button class="btn quiet" type="button" data-copy-mail data-magnet><span>Copy address</span></button></div>
+        <p class="soft">This opens a finished email in your own mail app, addressed to <a class="link" data-mail href={`mailto:${C[0].email}`}>{C[0].email}</a>. Nothing is stored on this site.</p>
+      </form>
+      <noscript><p>Write to <a href={`mailto:${C[0].email}`}>{C[0].email}</a>.</p></noscript>
+    </div>
+  </section>
+</Base>

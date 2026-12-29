@@ -1,0 +1,12 @@
+---
+import { Image } from 'astro:assets';
+import { cover, type Release } from '../lib/site';
+import { irisPaths, sleeveLook } from '../lib/iris';
+interface Props { release: Pick<Release, 'id' | 'title' | 'date' | 'tracks'>; sizes?: string; eager?: boolean; class?: string; name?: boolean }
+const { release: r, sizes = '(min-width: 900px) 40vw, 90vw', eager, class: c, name } = Astro.props;
+const img = cover(r.id), rings = r.tracks.map((t) => ({ shape: t.shape, low: t.low, bpm: t.bpm, loud: t.loud })), look = sleeveLook(r.date, rings.length, r.id);
+---
+<div class:list={['sleeve', c]} data-sleeve={r.id} style={`--bg:${look.bg};--fg:${look.fg}${name ? ';view-transition-name:sleeve' : ''}`}>
+  {img ? <Image src={img} alt={`${r.title} cover artwork`} widths={[320, 640, 960, 1400]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
+    : <svg viewBox={look.view} role="img" aria-label={`Artwork for ${r.title}, drawn from the sound of the recording`} data-iris={JSON.stringify(rings)} data-form={look.form}>{irisPaths(rings, undefined, look.form).map((d) => <path d={d} fill="currentColor" fill-rule="evenodd" />)}</svg>}
+</div>

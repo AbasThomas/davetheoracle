@@ -1,0 +1,112 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro'; import Sleeve from '../components/Sleeve.astro'; import PlayButton from '../components/PlayButton.astro'; import Head from '../components/Head.astro'; import Patch from '../components/Patch.astro';
+import label from '../data/label.json';
+import { DESCRIPTOR, contacts, date, hasArt, list, releases, shows, videos } from '../lib/site';
+import { booth, boothTone, mirror, mirrorCut, pray, prayCut, roof, roofChain, roofCut, roofPlate } from '../lib/dave';
+const R = await releases(), V = await videos(), S = await shows(), C = await contacts(), latest = R.find((r) => r.type !== 'Feature')!;
+const year = latest.date.slice(0, 4), count = R.filter((r) => r.date.startsWith(year) && r.type !== 'Feature').length, next = S.upcoming[0], last = S.past.find((s) => s.kind === 'stage'), shown = R.filter(hasArt);
+const films = ['nL2ZHJln1JY', 'evEs6nqpzb8', 'V4JEKI2PKsA', 'AWDX61GuM2w', 'FbBV3Cp48Gs'].map((id) => V.find((v) => v.id === id)!).filter(Boolean);
+const uniq = (a: string[]) => [...new Set(a.map((x) => x.trim()).filter(Boolean))], collaborators = uniq(R.flatMap((r) => [...r.artists, ...r.tracks.flatMap((t) => [...t.artists, ...t.feat])])).filter((n) => n !== 'DaveTheOracle'), producers = uniq(R.flatMap((r) => r.producers.split(','))), directors = uniq(V.filter((v) => v.credit.startsWith('Directed by')).map((v) => v.credit.replace('Directed by ', '')));
+const credits: [string, string[]][] = [['Rapper, singer, writer', ['DaveTheOracle']], ['With', collaborators], ['Production', producers], ['Music videos directed by', directors], ['Label', [label.name]], ['Previews and album art', ['Courtesy of iTunes']]];
+const cut = { widths: [600, 900, 1125], sizes: 'max(47vh, 27vw)', quality: 88 } as const;
+const session = ['prayer', 'faaji', 'glacier-girl-faaji', 'e-dey-my-head', 'ojakwu', 'online-talk'].map((id) => R.find((r) => r.id === id)!).filter(Boolean), stops = [['opening', 'Opening'], ['prayer', latest.title], ['booth', 'The booth'], ['story', 'Story'], ['records', 'Records'], ['films', 'Films'], ['label', '20s'], ['live', 'Live'], ['work', 'Work with Dave']];
+const keyMask = (await getImage({ src: roofCut, width: 900, format: 'webp' })).src, tone = (await getImage({ src: boothTone, format: 'webp', quality: 88 })).src;
+---
+<Base page="home">
+  <nav class="rail" aria-label="Scenes on this page" data-rail><ul>{stops.map(([id, n]) => <li><a href={`#${id}`}><i aria-hidden="true"></i><span>{n}</span></a></li>)}</ul></nav>
+  {/* He looks at you. The name stands behind him, crosses his chest, and hangs behind the chain. */}
+  <section id="opening" class="look" data-theme="night" data-place="night" data-clear data-look>
+    <div class="pin">
+      <h1 class="sr">Dave The Oracle</h1>
+      <div class="stage" data-stage>
+        <div class="ly" data-float="-.5"><Image src={roofPlate} alt="" widths={[1200, 1800, 2400]} sizes="max(178vh, 100vw)" loading="eager" fetchpriority="high" /></div>
+        <canvas class="ly air" data-air-back aria-hidden="true"></canvas>
+        <p class="word gothic word-a" aria-hidden="true" data-float=".5"><span data-w="l"><i>Dave</i></span> <span data-w="r"><i>The</i></span></p>
+        <div class="ly cut" data-float="1.3"><Image src={roofCut} alt="Dave The Oracle on a rooftop at night, hands raised to his head, looking into the camera" {...cut} loading="eager" /><i class="key" data-key style={`--cut:url(${keyMask})`} aria-hidden="true"><b></b></i></div>
+        <p class="word gothic word-b" aria-hidden="true" data-float="1.9"><span data-w="b"><i>Oracle</i></span></p>
+        <div class="ly cut chain" data-float="2.5" aria-hidden="true"><Image src={roofChain} alt="" {...cut} loading="eager" /></div>
+      </div>
+      <canvas class="air air-front" data-air-front aria-hidden="true"></canvas>
+      <div class="look-foot pad">
+        <p data-late>{DESCRIPTOR}</p>
+        <div class="acts" data-late><PlayButton release={latest} label={`Listen to ${latest.title}`} /><a class="btn quiet" href="/contact?for=shows" data-magnet>Book a show</a></div>
+      </div>
+      <svg class="lid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path /><path /></svg>
+    </div>
+  </section>
+
+  {/* He closes his eyes. The only light is the one you bring. */}
+  <section id="prayer" class="vigil" data-theme="prayer" data-place="voice" data-clear data-vigil>
+    <div class="pin">
+      <div class="vigil-pic" aria-hidden="true"><Image src={pray} alt="" widths={[800, 1200]} sizes="100vw" quality={88} /><Image class="lamp" src={pray} alt="" widths={[800, 1200]} sizes="100vw" quality={88} /></div>
+      <div class="vigil-text">
+        <p>The new single</p><h2 class="record-name">{latest.title}</h2><p class="body">{latest.note}</p>
+        <div class="acts"><PlayButton release={latest} label="Play" /><a class="btn quiet" href={`/music/${latest.id}`} data-magnet>View release</a><a class="btn quiet" href={latest.links.apple} target="_blank" rel="noopener" data-magnet>Apple Music</a></div>
+      </div>
+      <a class="vigil-cover" href={`/music/${latest.id}`} data-morph data-cursor="Open" tabindex="-1" aria-hidden="true"><Sleeve release={latest} sizes="200px" /></a>
+      <svg class="lid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path /><path /></svg>
+    </div>
+  </section>
+
+  {/* A line of sound gathers into him at the microphone. Every song you play moves the picture. */}
+  <section id="booth" class="booth" data-arch data-theme="thread" data-place="studio" data-booth>
+    <div class="pin">
+      <div class="booth-pic"><Image src={booth} alt="Dave The Oracle in headphones at a studio microphone" widths={[640, 1100]} sizes="62vw" quality={60} loading="lazy" /><canvas data-tone={tone} aria-hidden="true"></canvas></div>
+      <div class="booth-text"><Head size="h0">The booth</Head>
+        <ol class="session">{session.map((r) => <li><PlayButton release={r} class="session-play" bare /><a href={`/music/${r.id}`}><b>{r.tracks[0].title}</b><span>{list(r.tracks[0].artists)}</span></a><time>{r.date.slice(0, 4)}</time></li>)}</ol>
+      </div>
+    </div>
+  </section>
+
+  {/* Three facts, each with a look through a gap in the sentence. */}
+  <section id="story" class="says pad" data-arch data-theme="ember" data-place="dusk">
+    <p class="say gothic" data-say>It started behind <span class="gap" style="--w:2.1"><Image src={pray} alt="" widths={[700]} sizes="40vw" style="object-position:62% 38%" /></span> a church drum kit.</p>
+    <p class="say gothic" data-say>Then parties across Lagos, <span class="gap" style="--w:1.5"><Image src={mirror} alt="" widths={[700]} sizes="40vw" style="object-position:30% 57%" /></span> freestyling before he had a song out.</p>
+    <p class="say gothic" data-say>In {year} he put out {count} records. <span class="gap" style="--w:3"><Image src={roof} alt="" widths={[900]} sizes="50vw" style="object-position:50% 39%" /></span></p>
+  </section>
+
+  {/* The records turn around him, passing in front and behind. */}
+  <section id="records" class="orbit" data-arch data-theme="pale" data-place="studio" data-clear data-orbit style={`--n:${shown.length}`}>
+    <div class="pin">
+      <Head class="orbit-word">The records</Head>
+      <div class="ring" data-ring>
+        <div class="ring-him"><Image src={mirrorCut} alt="Dave The Oracle in a patterned scarf and a glove" widths={[480, 570]} sizes="60vh" quality={88} /></div>
+        <ul>{shown.map((r) => <li data-rec><a href={`/music/${r.id}`} data-morph aria-label={`${r.title}, ${list(r.artists)}`}><Sleeve release={r} sizes="260px" /></a></li>)}</ul>
+      </div>
+      <div class="orbit-foot pad">
+        <div class="orbit-say" aria-live="polite">{shown.map((r, i) => <div class:list={[i === 0 && 'on']} data-recsay inert={i !== 0}><PlayButton release={r} bare /><p><b>{r.title}</b><span>{list(r.artists)}, {r.date.slice(0, 4)}. <a class="link" href={r.links.apple} target="_blank" rel="noopener">Apple Music</a></span></p></div>)}</div>
+        <a class="btn" href="/music" data-magnet>All {R.length} releases</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="films" class="screening" data-theme="black" data-place="studio" data-screening={JSON.stringify(films.map((f) => ({ id: f.id, title: f.title, ratio: f.ratio })))}>
+    <div class="screen-track"><div class="screen" data-screen><Image src={roof} alt="" widths={[900]} sizes="100vw" /><p>{films[0].title}</p></div></div>
+    <div class="screen-foot pad">
+      <div class="screen-head"><Head>See him on film.</Head><div class="acts"><button class="btn" data-screen-sound data-magnet><span>Play with sound</span></button><a class="btn quiet" href="/media" data-magnet>All {V.length} films</a></div></div>
+      <ul class="reel" role="group" aria-label="Choose a film">{films.map((f, i) => <li><button data-film={i} aria-pressed={i === 0 ? 'true' : 'false'}><b>{f.title}</b><span>{f.kind}{f.credit && `. ${f.credit}`}</span></button></li>)}</ul>
+    </div>
+  </section>
+
+  <section id="label" class="house pad" data-theme="black" data-place="dusk" data-house>
+    <a class="house-patch" href="/label" tabindex="-1" aria-hidden="true" data-cursor="Enter"><Patch decorative /></a>
+    <div class="house-text"><Head>20s World Collective</Head><p class="body">Started by Dave and two friends as teenagers. Now the name behind his records and those of his twin brother, DaniTheeGreatt.</p><a class="btn" href="/label" data-magnet>Enter the label</a></div>
+  </section>
+
+  <section id="live" class="gig" data-arch data-theme="ember" data-place="crowd" data-gig>
+    <p class="gig-word gothic" data-letters>{next ? next.name : `Booking ${Number(year) + 1}`}</p>
+    <div class="gig-him" data-float="1.2"><Image src={prayCut} alt="Dave The Oracle, eyes closed, hands together" widths={[600, 840]} sizes="80vh" quality={88} /></div>
+    <div class="gig-text pad">
+      {next ? <p class="body">{date(next.date)}. {next.venue}, {next.city}.</p> : <p class="body">Open for concerts, festivals and private events in Nigeria and abroad.</p>}
+      {last && !next && <p>Most recently on the bill at {last.name}, {last.city}, {date(last.date)}.</p>}
+      <div class="acts">{next?.tickets && <a class="btn" href={next.tickets} target="_blank" rel="noopener" data-magnet>Get tickets</a>}<a class:list={['btn', next?.tickets && 'quiet']} href="/shows" data-magnet>Choose a date</a></div>
+    </div>
+  </section>
+
+  <section id="work" class="ways pad" data-arch data-theme="night" data-place="shore">
+    <Head>Work with Dave</Head>
+    <ul>{C.map((c) => <li><a href={`/contact?for=${c.id}`}><span>{c.name}</span><span>{c.line}</span></a></li>)}</ul>
+  </section>
+  <section class="credits" data-theme="night" aria-label="Credits"><dl data-credits>{credits.filter(([, n]) => n.length).map(([k, n]) => <div><dt>{k}</dt><dd>{n.map((x) => <span>{x}</span>)}</dd></div>)}</dl></section>
+</Base>

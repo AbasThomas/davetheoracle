@@ -1,0 +1,57 @@
+[
+  {
+    "id": "antag-fest-lagos-2026",
+    "name": "ANTAG FEST LAGOS",
+    "date": "2026-12-14",
+    "venue": "La Madison Place, Lekki",
+    "city": "Lagos",
+    "country": "Nigeria",
+    "kind": "stage",
+    "detail": "On the bill with scottyolorin, Zaylevelten, Monochrome, WAVE$TAR and others.",
+    "link": "https://exa.theexhibit.co/events/AFL-2026-t8wdcw9p8"
+  },
+  {
+    "id": "aktivated-sessions-2026",
+    "name": "AKtivated Sessions",
+    "date": "2026-12-17",
+    "venue": "AKtivated TV",
+    "city": "",
+    "country": "",
+    "kind": "session",
+    "detail": "MANYA, with scottyolorin and WAVE$TAR.",
+    "video": "V4JEKI2PKsA"
+  },
+  {
+    "id": "ojakwu-performance-2026",
+    "name": "OJAKWU, in performance",
+    "date": "2026-09-24",
+    "venue": "Performance film",
+    "city": "",
+    "country": "",
+    "kind": "session",
+    "detail": "With DaniTheeGreatt.",
+    "video": "FbBV3Cp48Gs"
+  },
+  {
+    "id": "glitch-sessions-2026",
+    "name": "Glitch Sessions",
+    "date": "2026-06-27",
+    "venue": "Glitch Africa",
+    "city": "",
+    "country": "",
+    "kind": "session",
+    "detail": "FAAJI and GLACIER GIRL, with scottyolorin and Kobilou.",
+    "video": "SvnAbk3he8w"
+  },
+  {
+    "id": "tvc-2024",
+    "name": "Wake Up Nigeria",
+    "date": "2024-08-22",
+    "venue": "TVC",
+    "city": "",
+    "country": "Nigeria",
+    "kind": "session",
+    "detail": "Dave’s Prayer, from BLOCK 19.",
+    "video": "iQEppz6-1yQ"
+  }
+]

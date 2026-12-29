@@ -1,0 +1,24 @@
+---
+import Patch from '../components/Patch.astro'; import Base from '../layouts/Base.astro'; import Sleeve from '../components/Sleeve.astro'; import Head from '../components/Head.astro';
+import label from '../data/label.json'; import { date, hasArt, list, releases, Say } from '../lib/site';
+const R = (await releases()).filter((r) => r.label);
+const rows = [...R.map((r) => ({ id: r.id, title: r.title, artists: r.artists, date: r.date, url: `/music/${r.id}`, r })), ...label.releases.map((r) => ({ ...r, r: undefined }))].sort((a, b) => b.date.localeCompare(a.date));
+---
+<Base title="20s World Collective" page="label" description="20s World Collective is the Lagos imprint and creative community founded by DaveTheOracle. Story, artists, releases and enquiries.">
+  <section class="label-hero" data-theme="black" data-place="danfo" data-clear>
+    <div class="label-patch" data-float="1.2"><Patch eager /></div>
+    <div class="label-intro pad"><Head as="h1" size="h1">20s World Collective</Head><p class="body" data-late-in>An imprint and creative community founded in Lagos by DaveTheOracle. It releases his records and those of his twin brother, DaniTheeGreatt.</p></div>
+  </section>
+  <section class="motto" data-theme="thread" data-place="night"><p class="gothic" data-slide="-1">Never stop creating</p><p class="gothic" data-slide="1">Keep that wild dream alive</p></section>
+  <section class="label-story pad" data-theme="black">
+    <div class="story-cols"><p>20s began around 2019 with Dave and two friends. They went to events across Lagos, handed instrumentals to the DJ and asked for a few minutes on the microphone. Dave had no songs out yet, so he freestyled.</p><p>The idea outgrew the parties. He describes 20s as a home for dreamers in any field, a network where a musician might meet a lawyer or a doctor, and a way for young people to build together.</p><p>As an imprint its credit first appears in June 2026, on GLACIER GIRL / FAAJI. {Say(rows.length)} releases now carry the name.</p></div>
+  </section>
+  <section class="label-people pad" data-theme="black"><Head size="h2">Artists</Head><ul>{label.artists.map((a) => <li><a href={a.url} {...(a.url.startsWith('http') && { target: '_blank', rel: 'noopener' })}><b>{a.name}</b><span>{a.role}</span></a></li>)}</ul></section>
+  <section class="featured pad" data-theme="black">
+    <div class="head"><Head size="h2">Releases</Head><p class="soft">Credited to 20s World Collective, alone or with partners</p></div>
+    <ul class="rows tight" data-rows>{rows.map((r) => <li><a href={r.url} data-row={r.r ? r.id : undefined} {...(!r.r && { target: '_blank', rel: 'noopener' })}><span class="row-title">{r.title}</span><span class="row-by">{list(r.artists)}</span><span class="row-meta">{date(r.date, 'short')}</span></a></li>)}</ul>
+    <div class="peek" aria-hidden="true">{R.filter(hasArt).map((r) => <Sleeve release={r} sizes="320px" />)}</div>
+  </section>
+  <section class="label-news pad" data-theme="black"><Head size="h2">News</Head><ul>{label.news.map((n) => <li><a href={n.url} {...(n.url.startsWith('http') && { target: '_blank', rel: 'noopener' })}><time datetime={n.date}>{date(n.date)}</time><b>{n.title}</b><p>{n.text}</p></a></li>)}</ul></section>
+  <section class="closer pad tall" data-theme="black"><Head size="h1">Releases, licensing or joining the collective.</Head><a class="btn" href="/contact?for=label" data-magnet>Contact the label</a></section>
+</Base>

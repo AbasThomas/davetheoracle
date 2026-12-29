@@ -1,0 +1,72 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro'; import Sleeve from '../components/Sleeve.astro'; import PlayButton from '../components/PlayButton.astro'; import Lines from '../components/Lines.astro'; import VideoTile from '../components/VideoTile.astro';
+import { DESCRIPTOR, contacts, date, list, portrait, releases, say, shows, videos } from '../lib/site';
+const R = await releases(), V = await videos(), S = await shows(), C = await contacts(), latest = R.find((r) => r.type !== 'Feature')!, hero = portrait('hero');
+const lit = hero && (await getImage({ src: hero, width: Math.min(2200, hero.width), format: 'webp' })).src;
+const picks = ['glacier-girl-faaji', 'me-vs-me', 'ojakwu', 'top-swag', 'block-19'].map((id) => R.find((r) => r.id === id)!).filter(Boolean);
+const year = latest.date.slice(0, 4), count = R.filter((r) => r.date.startsWith(year) && r.type !== 'Feature').length, next = S.upcoming[0], last = S.past.find((s) => s.kind === 'stage');
+---
+<Base page="home">
+  <section class="hero" id="hero" data-theme="dark">
+    <div class="hero-pin">
+      <div class="hero-frame">
+        {hero && <Image class="hero-still" src={hero} alt="Portrait of DaveTheOracle" widths={[800, 1400, 2200]} sizes="100vw" loading="eager" fetchpriority="high" />}
+        <canvas class="hero-light" data-portrait data-src={lit} aria-hidden="true"></canvas>
+      </div>
+      <div class="hero-text">
+        <h1 class="hero-name" data-name>DAVE THE ORACLE</h1>
+        <div class="hero-foot">
+          <p data-late>{DESCRIPTOR}</p>
+          <div class="acts" data-late><PlayButton release={latest} label={`Listen to ${latest.title}`} /><a class="btn quiet" href="/contact?for=shows" data-magnet>Book a show</a></div>
+          {!hero && <p class="stand-in" data-late>Stand-in figure. Portrait of the artist to follow.</p>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="latest pad grid" data-theme="dark">
+    <a class="latest-art" href={`/music/${latest.id}`} data-morph data-cursor="Open" data-expose><Sleeve release={latest} eager sizes="(min-width: 900px) 50vw, 100vw" /></a>
+    <div class="latest-text">
+      <p class="soft">Latest release</p>
+      <Lines class="h1">{latest.title}</Lines>
+      <p class="body">{latest.note}</p>
+      <p class="soft">{latest.type}, {date(latest.date)}</p>
+      <div class="acts"><PlayButton release={latest} label="Play" /><a class="btn quiet" href={`/music/${latest.id}`} data-magnet>View release</a></div>
+    </div>
+  </section>
+
+  <section class="statement pad" data-theme="dark"><p data-words>DaveTheOracle raps and sings with equal weight. He began behind a church drum kit, released his first single in 2021, and in {year} put out {say(count)} records of his own while building the collective behind them.</p><a class="link" href="/about">Read the profile</a></section>
+
+  <section class="featured pad" data-theme="light">
+    <div class="head"><Lines class="h2">Selected music</Lines><a class="link" href="/music">Full discography</a></div>
+    <ul class="rows" data-rows>{picks.map((r) => <li><a href={`/music/${r.id}`} data-row={r.id}><span class="row-title">{r.title}</span><span class="row-by">{list(r.artists)}</span><span class="row-meta">{r.type}, {r.date.slice(0, 4)}</span></a></li>)}</ul>
+    <div class="peek" aria-hidden="true">{picks.map((r) => <Sleeve release={r} sizes="320px" />)}</div>
+  </section>
+
+  <section class="live pad grid" data-theme="dark">
+    <div class="live-l"><p class="soft">Shows</p>
+      {next ? <Lines class="h1">{next.name}</Lines> : <Lines class="h1">Now taking bookings for {Number(year) + 1}.</Lines>}
+    </div>
+    <div class="live-r">
+      {next ? <p class="body">{date(next.date)}. {next.venue}, {next.city}.</p> : <p class="body">No public dates are announced at the moment. Enquiries are open for concerts, festivals and private events in Nigeria and abroad.</p>}
+      {last && !next && <p class="soft">Most recently on the bill at {last.name}, {last.city}, {date(last.date)}.</p>}
+      <div class="acts">{next?.tickets && <a class="btn" href={next.tickets} target="_blank" rel="noopener" data-magnet>Get tickets</a>}<a class:list={['btn', next?.tickets && 'quiet']} href="/shows" data-magnet>Choose a date</a></div>
+    </div>
+  </section>
+
+  <section class="imprint" data-theme="light">
+    <a href="/label" class="imprint-in pad" data-cursor="Visit"><span class="imprint-mark" data-drift aria-hidden="true">20s</span>
+      <span class="imprint-text"><Lines class="h2">20s World Collective</Lines><span class="body">Founded by Dave and two friends as teenagers, now the imprint behind his records and those of his twin brother, DaniTheeGreatt.</span><span class="link">Visit the label</span></span></a>
+  </section>
+
+  <section class="reel" data-theme="dark">
+    <div class="head pad"><Lines class="h2">Selected films</Lines><a class="link" href="/media">All media</a></div>
+    <div class="strip" data-strip data-cursor="Drag"><div class="strip-in">{V.filter((v) => v.kind !== 'Interview').slice(0, 7).map((v) => <VideoTile video={v} release={R.find((r) => r.id === v.release)} />)}</div></div>
+  </section>
+
+  <section class="ways pad" data-theme="light">
+    <Lines class="h2">Work with Dave</Lines>
+    <ul>{C.map((c) => <li><a href={`/contact?for=${c.id}`}><span>{c.name}</span><span>{c.line}</span></a></li>)}</ul>
+  </section>
+</Base>

@@ -1,0 +1,3 @@
+import { len, releases } from '../../lib/site';
+const q = (s: string | number) => `"${String(s).replace(/"/g, '""')}"`;
+export const GET = async () => { const rows = (await releases()).flatMap((r) => r.tracks.map((t, i) => [r.title, r.type, r.date, i + 1, t.title, [...t.artists, ...t.feat].join('; '), len(t.ms), t.explicit ? 'Yes' : 'No', r.producers, r.line, r.links.apple])); return new Response('\ufeff' + [['Release', 'Format', 'Date', 'Track', 'Title', 'Artists', 'Length', 'Explicit', 'Production', 'Rights', 'Link'], ...rows].map((r) => r.map(q).join(',')).join('\r\n'), { headers: { 'Content-Type': 'text/csv; charset=utf-8' } }); };

@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro'; import Sleeve from '../components/Sleeve.astro'; import PlayButton from '../components/PlayButton.astro'; import Lines from '../components/Lines.astro';
+import scenes from '../data/scenes.json'; import label from '../data/label.json';
+import { DESCRIPTOR, contacts, date, list, portrait, releases, Say, shows, videos } from '../lib/site';
+const R = await releases(), V = await videos(), S = await shows(), C = await contacts(), latest = R.find((r) => r.type !== 'Feature')!;
+const year = latest.date.slice(0, 4), count = R.filter((r) => r.date.startsWith(year) && r.type !== 'Feature').length, next = S.upcoming[0], last = S.past.find((s) => s.kind === 'stage');
+const films = ['nL2ZHJln1JY', 'evEs6nqpzb8', 'V4JEKI2PKsA', 'AWDX61GuM2w', 'FbBV3Cp48Gs'].map((id) => V.find((v) => v.id === id)!).filter(Boolean);
+const uniq = (a: string[]) => [...new Set(a.map((x) => x.trim()).filter(Boolean))], collaborators = uniq(R.flatMap((r) => [...r.artists, ...r.tracks.flatMap((t) => [...t.artists, ...t.feat])])).filter((n) => n !== 'DaveTheOracle'), producers = uniq(R.flatMap((r) => r.producers.split(','))), directors = uniq(V.filter((v) => v.credit.startsWith('Directed by')).map((v) => v.credit.replace('Directed by ', '')));
+const credits: [string, string[]][] = [['Rapper, singer, writer', ['DaveTheOracle']], ['With', collaborators], ['Production', producers], ['Music videos directed by', directors], ['Label', [label.name]], ['Photography', scenes.map((s) => s.credit)], ['Music previews', ['Apple Music']]];
+---
+<Base page="home">
+  <section class="scene hero" id="hero" data-theme="dark" data-shot={portrait('hero') ? 'portrait' : 'stage'} data-opening>
+    <div class="pin">
+      <div class="hero-text">
+        <h1 class="hero-name" data-name>DAVE THE ORACLE</h1>
+        <div class="hero-foot">
+          <p data-late>{DESCRIPTOR}</p>
+          <div class="acts" data-late><PlayButton release={latest} label={`Listen to ${latest.title}`} /><a class="btn quiet" href="/contact?for=shows" data-magnet>Book a show</a></div>
+          <button class="sound-invite" data-late data-sound><i class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span data-sound-label>Turn on the score</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene story" data-theme="dark" data-shot="dusk,danfo,night" data-bars>
+    <div class="pin">
+      <p class="card">It started behind a church drum kit.</p>
+      <p class="card">Then parties across Lagos, freestyling before he had a song out.</p>
+      <p class="card">In {year} he put out {count} records.</p>
+    </div>
+  </section>
+
+  <section class="now pad" data-theme="dark" data-shot="studio" data-shade=".12">
+    <div class="deck" data-deck={latest.id}>
+      <div class="disc" data-disc role="slider" tabindex="0" aria-label={`Scratch ${latest.title}`} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-cursor="Spin"><i></i><span><Sleeve release={latest} sizes="240px" /></span></div>
+      <a class="deck-sleeve" href={`/music/${latest.id}`} data-morph data-cursor="Open"><Sleeve release={latest} eager sizes="(min-width: 900px) 40vw, 80vw" /></a>
+    </div>
+    <div class="now-text">
+      <p class="soft">Latest release</p><Lines class="h0">{latest.title}</Lines><p class="body">{latest.note}</p>
+      <div class="acts"><PlayButton release={latest} label="Play" /><a class="btn quiet" href={`/music/${latest.id}`} data-magnet>View release</a></div>
+    </div>
+  </section>
+
+  <section class="scene hall" data-theme="dark" data-shot="voice" data-shade=".25" data-blur="7" style={`--n:${R.length}`}>
+    <div class="pin">
+      <div class="hall-top pad"><Lines class="h2">{R.length} releases</Lines><a class="link" href="/music">Full discography</a></div>
+      <ul class="hall-in" data-hall>{R.map((r) => <li><a href={`/music/${r.id}`} data-morph data-cursor="Open" aria-label={`${r.title}, ${list(r.artists)}`}><Sleeve release={r} sizes="420px" /></a></li>)}</ul>
+      <div class="hall-say pad" aria-hidden="true">{R.map((r) => <p><b>{r.title}</b><span>{list(r.artists)}, {r.date.slice(0, 4)}</span></p>)}</div>
+    </div>
+  </section>
+
+  <section class="live pad" data-theme="dark" data-shot="crowd">
+    <div class="live-in">
+      {next ? <Lines class="h0">{next.name}</Lines> : <Lines class="h0">Now booking {Number(year) + 1}.</Lines>}
+      <div class="live-r">
+        {next ? <p class="body">{date(next.date)}. {next.venue}, {next.city}.</p> : <p class="body">Open for concerts, festivals and private events in Nigeria and abroad. No public dates are announced at the moment.</p>}
+        {last && !next && <p class="soft">Most recently on the bill at {last.name}, {last.city}, {date(last.date)}.</p>}
+        <div class="acts">{next?.tickets && <a class="btn" href={next.tickets} target="_blank" rel="noopener" data-magnet>Get tickets</a>}<a class:list={['btn', next?.tickets && 'quiet']} href="/shows" data-magnet>Choose a date</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screening solid" data-theme="dark" data-screening={JSON.stringify(films.map((f) => ({ id: f.id, title: f.title, ratio: f.ratio })))}>
+    <div class="screen-track"><div class="screen" data-screen><p>{films[0].title}</p></div></div>
+    <div class="screen-foot pad">
+      <div class="screen-head"><Lines class="h1">See him on film.</Lines><div class="acts"><button class="btn" data-screen-sound data-magnet><span>Play with sound</span></button><a class="btn quiet" href="/media" data-magnet>All {V.length} films</a></div></div>
+      <ul class="reel" role="group" aria-label="Choose a film">{films.map((f, i) => <li><button data-film={i} aria-pressed={i === 0 ? 'true' : 'false'}><b>{f.title}</b><span>{f.kind}{f.credit && `. ${f.credit}`}</span></button></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="scene portal" data-theme="dark" data-shot="dusk" data-portal>
+    <div class="pin"><div class="portal-text pad"><Lines class="h1">20s World Collective</Lines><p class="body">Founded by Dave and two friends as teenagers. Now the imprint behind his records and those of his twin brother, DaniTheeGreatt.</p><a class="btn" href="/label" data-magnet>Visit the label</a></div></div>
+  </section>
+
+  <section class="ways pad" data-theme="dark" data-shot="shore">
+    <Lines class="h1">Work with Dave</Lines>
+    <ul>{C.map((c) => <li><a href={`/contact?for=${c.id}`}><span>{c.name}</span><span>{c.line}</span></a></li>)}</ul>
+  </section>
+
+  <section class="credits solid" data-theme="dark" aria-label="Credits"><dl data-credits>{credits.filter(([, n]) => n.length).map(([k, n]) => <div><dt>{k}</dt><dd>{n.map((x) => <span>{x}</span>)}</dd></div>)}</dl></section>
+</Base>

@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro'; import Lines from '../components/Lines.astro';
+import { portrait, releases, Say } from '../lib/site';
+const R = await releases(), img = portrait('about') ?? portrait('hero'), n = (y: string) => R.filter((r) => r.date.startsWith(y)).length;
+const line = [
+  { y: '2019', t: 'First recordings', p: 'STARSIGN appears on SoundCloud. With two friends, Dave starts 20s and performs at events across Lagos.' },
+  { y: '2021', t: 'No Drill', p: 'The debut single is released on 2 April.' },
+  { y: '2022', t: 'Love Is War', p: 'A first EP, four songs long.' },
+  { y: '2024', t: 'BLOCK 19', p: 'Six songs, opening with Dave’s Prayer, which he performs on national television in August.' },
+  { y: '2025', t: 'Veni Vidi Vici', p: 'He returns in December with two new songs.' },
+  { y: '2026', t: 'The breakthrough', p: `${Say(n('2026'))} releases, including FAAJI, GLACIER GIRL, OJAKWU and the ME vs ME EP. The NATIVE names him one of its best new artists in June.` },
+];
+const max = Math.max(...line.map((l) => n(l.y)));
+---
+<Base title="About" page="about" description="Profile of DaveTheOracle, the Lagos rapper and singer behind BLOCK 19, ME vs ME and 20s World Collective.">
+  <section class="open pad" data-theme="dark" data-shot={img ? 'portrait' : 'voice'}><Lines as="h1" class="h0">He takes the long view.</Lines></section>
+  <section class="profile pad grid solid" data-theme="light">
+    <p class="lead">DaveTheOracle is a rapper and singer based in Lagos. Born David Adung Akemere, with roots in Cross River State, he makes records that move between hard-edged rap and melodic Afropop.</p>
+    <div class="prose">
+      <p>Music came through the church. He was its drummer at twelve, and at fourteen he was singing a cappella with his brothers. Michael Jackson was the first star he looked up to; Wizkid and Burna Boy followed.</p>
+      <p>His debut single, No Drill, arrived in April 2021, with the EPs Love Is War and BLOCK 19 in 2022 and 2024. Between them came long silences that he has described as time spent working out what the music was for.</p>
+      <p>That patience has paid off. In 2026 FAAJI and GLACIER GIRL, both made with scottyolorin, carried him well beyond the underground. FAAJI has passed four million plays on Spotify, and The FADER described GLACIER GIRL as the scene’s defining song of the year. OJAKWU, a tribute to his father recorded with his twin brother DaniTheeGreatt, showed a more private side. ME vs ME followed in November and PRAYER on Christmas Day.</p>
+      <p>He is also the founder of 20s World Collective, the community he started as a teenager and now the imprint behind his releases.</p>
+    </div>
+  </section>
+  <section class="creed pad" data-theme="dark" data-shot="shore"><p data-words>“At the end of the day, I know why I started.”</p><p class="soft">To The Upper Entertainment, October 2026</p></section>
+  <section class="sound pad grid solid" data-theme="dark"><Lines class="h1">The name is a method.</Lines><div class="prose"><p>He explains “oracle” as intuition, perspective and having something worth saying. In practice that means listening first: he hears a mood in every beat and decides whether to push against it or lift it.</p><p>He rarely forces a session. Online Talk was finished in one take, without a chorus, because it was meant as a statement. OJAKWU was shared one week and released the next.</p></div></section>
+  <section class="years pad solid" data-theme="dark"><Lines class="h2">Milestones</Lines>
+    <div class="years-in" data-years><div class="years-bar" role="tablist" aria-label="Year">{line.map((l, i) => <button role="tab" id={`y${l.y}`} aria-controls={`p${l.y}`} aria-selected={i === line.length - 1 ? 'true' : 'false'} tabindex={i === line.length - 1 ? 0 : -1} style={`--h:${Math.max(0.03, n(l.y) / max)}`}><i></i><span>{l.y}</span></button>)}</div>
+    <div class="years-text">{line.map((l, i) => <div role="tabpanel" id={`p${l.y}`} aria-labelledby={`y${l.y}`} hidden={i !== line.length - 1}><h3 class="h2">{l.t}</h3><p class="body">{l.p}</p></div>)}</div></div>
+    <p class="soft">Bar height shows the number of releases that year.</p>
+  </section>
+  <section class="closer pad tall" data-theme="dark" data-shot="night"><Lines class="h1">For press and industry.</Lines><div class="acts"><a class="btn" href="/press" data-magnet>Press kit</a><a class="btn quiet" href="/contact" data-magnet>Contact</a></div></section>
+</Base>

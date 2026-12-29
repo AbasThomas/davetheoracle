@@ -1,0 +1,57 @@
+[
+  {
+    "id": "shows",
+    "name": "Show bookings",
+    "line": "Concerts, festivals, private and brand events.",
+    "email": "musicoracle48@gmail.com",
+    "subject": "Show booking",
+    "ask": [
+      "Event name",
+      "Event date",
+      "Venue and city",
+      "Expected audience"
+    ]
+  },
+  {
+    "id": "management",
+    "name": "Management",
+    "line": "Career, representation and general business.",
+    "email": "musicoracle48@gmail.com",
+    "subject": "Management enquiry",
+    "ask": [
+      "Company"
+    ]
+  },
+  {
+    "id": "press",
+    "name": "Press",
+    "line": "Interviews, features, reviews and image requests.",
+    "email": "musicoracle48@gmail.com",
+    "subject": "Press enquiry",
+    "ask": [
+      "Publication",
+      "Deadline"
+    ]
+  },
+  {
+    "id": "label",
+    "name": "20s World Collective",
+    "line": "Releases, licensing, distribution and joining the collective.",
+    "email": "musicoracle48@gmail.com",
+    "subject": "20s World Collective",
+    "ask": [
+      "Company or artist name"
+    ]
+  },
+  {
+    "id": "partnerships",
+    "name": "Partnerships",
+    "line": "Brand collaborations, features and creative projects.",
+    "email": "musicoracle48@gmail.com",
+    "subject": "Partnership enquiry",
+    "ask": [
+      "Company",
+      "Project"
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+---
+/**
+ * The real cover, shown by Spotify's own player. Used where the cover is not in the covers folder.
+ * The player is drawn at 340 by 232 and enlarged to fill its place, so the artwork is as big as any other cover.
+ */
+import Vinyl from './Vinyl.astro'; import type { Release } from '../lib/site';
+interface Props { release: Release; wait?: boolean }
+const { release: r, wait } = Astro.props;
+---
+<div class="spot" data-spot={wait ? 'wait' : 'near'}><Vinyl release={r} /><iframe data-src={`https://open.spotify.com/embed/track/${r.spotify}?theme=0`} title={`${r.title}: official cover and player, Spotify`} width="340" height="232" allow="autoplay; clipboard-write; encrypted-media; fullscreen"></iframe><noscript><a href={r.links.spotify}>See {r.title} on Spotify</a></noscript></div>

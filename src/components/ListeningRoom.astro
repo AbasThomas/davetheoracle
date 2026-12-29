@@ -1,0 +1,14 @@
+---
+/** Browse the catalogue: the list on one side, the record on the other. */
+import Sleeve from './Sleeve.astro'; import PlayButton from './PlayButton.astro'; import OfficialCover from './OfficialCover.astro';
+import { date, hasArt, len, list, type Release } from '../lib/site';
+interface Props { releases: Release[] }
+const { releases: R } = Astro.props;
+---
+<section class="room" data-theme="dark" data-room aria-label="Listening room">
+  <div class="room-stage pad" aria-live="polite">{R.map((r, i) => <article class:list={['record', i === 0 && 'on', !hasArt(r) && 'by-player']} data-record={r.id} data-tone-to={r.art?.tone ?? '#17191b'} inert={i !== 0}>
+    <div class="record-art">{hasArt(r) ? <><i class="record-disc" aria-hidden="true"></i><a href={`/music/${r.id}`} data-morph data-cursor="Open" data-tilt tabindex="-1" aria-hidden="true"><Sleeve release={r} eager={i === 0} sizes="(min-width: 900px) 44vw, 80vw" /></a></> : <OfficialCover release={r} wait />}</div>
+    <div class="record-text"><h2>{r.title}</h2><p>{list(r.artists)}</p><p class="soft">{r.type}, {date(r.date)}. {len(r.tracks.reduce((a, t) => a + t.ms, 0))}</p><div class="acts"><PlayButton release={r} label="Preview" /><a class="btn quiet" href={`/music/${r.id}`}>View release</a><a class="btn quiet" href={r.links.apple} target="_blank" rel="noopener">Apple Music</a></div></div>
+  </article>)}</div>
+  <ol class="room-list">{R.map((r, i) => <li><button data-pick={r.id} aria-pressed={i === 0 ? 'true' : 'false'}><b>{r.title}</b><span>{r.date.slice(0, 4)}</span></button></li>)}</ol>
+</section>

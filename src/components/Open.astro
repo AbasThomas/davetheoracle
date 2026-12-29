@@ -1,0 +1,11 @@
+---
+/** The opening of an inner page: its name set large behind Dave. */
+import { Image } from 'astro:assets'; import { mirrorCut, prayCut } from '../lib/dave';
+interface Props { title: string; line: string; who: 'mirror' | 'pray'; theme: 'pale' | 'ember' | 'night'; place?: string }
+const { title, line, who, theme, place = 'voice' } = Astro.props, img = who === 'mirror' ? mirrorCut : prayCut;
+---
+<section class:list={['open', `open-${who}`]} data-theme={theme} data-place={place} data-clear={theme === 'pale' ? '' : undefined} data-open>
+  <h1 class="open-word gothic" data-letters>{title}</h1>
+  <div class="open-who" data-float="1.4"><Image src={img} alt="Dave The Oracle" widths={[480, 840]} sizes="60vh" loading="eager" quality={86} /></div>
+  <p class="open-line body" data-late-in>{line}</p>
+</section>

@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro'; import Lines from '../components/Lines.astro'; import VideoTile from '../components/VideoTile.astro';
+import { archive, releases, videos } from '../lib/site';
+const V = await videos(), R = await releases(), P = archive(), kinds = [...new Set(V.map((v) => v.kind))], plural: Record<string, string> = { 'Music video': 'Music videos', Visualiser: 'Visualisers', Live: 'Live', Interview: 'Interviews' };
+---
+<Base title="Media" page="media" description="Music videos, visualisers, live sessions and interviews with DaveTheOracle.">
+  <section class="open pad" data-theme="dark" data-shot="night"><Lines as="h1" class="h0">Media</Lines><p class="body" data-late-in>Music videos, visualisers, live sessions and interviews.</p></section><div class="bar-tools pad solid" data-theme="dark"><div class="tools"><div class="seg" role="group" aria-label="Show" data-filter><button aria-pressed="true" data-k="all">All<sup>{V.length}</sup></button>{kinds.map((k) => <button aria-pressed="false" data-k={k}>{plural[k]}<sup>{V.filter((v) => v.kind === k).length}</sup></button>)}</div></div></div>
+  <section class="gallery pad solid" id="shelf" data-theme="dark">{V.map((v) => <VideoTile video={v} release={R.find((r) => r.id === v.release)} class="rel" />)}</section>
+  <section class="photos pad solid" data-theme="light"><Lines class="h2">Photography</Lines>{P.length ? <div class="photo-grid">{P.map((p) => <figure data-expose><Image src={p.image} alt={p.name} widths={[600, 1200, 1800]} sizes="(min-width: 900px) 45vw, 100vw" /></figure>)}</div> : <div class="photo-none"><p class="body">Official photography is available on request while the archive is being prepared.</p><a class="btn" href="/contact?for=press" data-magnet>Request images</a></div>}</section>
+</Base>

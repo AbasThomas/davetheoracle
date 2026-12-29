@@ -1,0 +1,2 @@
+import { bio } from '../../lib/bio'; import { NAME, follow, listen } from '../../lib/site';
+export const GET = () => new Response([NAME.toUpperCase(), '', 'SHORT BIOGRAPHY', bio.short, '', 'FULL BIOGRAPHY', bio.long.join('\n\n'), '', 'FACTS', ...bio.facts.map(([k, v]) => `${k}: ${v}`), '', 'LINKS', ...[...listen, ...follow].map(([k, v]) => `${k}: ${v}`), ''].join('\r\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

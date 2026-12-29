@@ -1,0 +1,7 @@
+---
+import type { Release } from '../lib/site';
+interface Props { release: Release; track?: number; label?: string; class?: string; bare?: boolean }
+const { release: r, track = 0, label, class: c, bare } = Astro.props; const t = r.tracks[track];
+const data = JSON.stringify({ id: t.id, title: t.title, by: t.artists.join(', '), release: r.id, shape: t.shape, apple: r.links.apple });
+---
+<button class:list={[bare ? 'play' : 'btn', c]} data-play={data} data-magnet={bare ? undefined : ''} aria-label={`Play a preview of ${t.title}`}><i class="pp" aria-hidden="true"></i>{label && <span>{label}</span>}</button>

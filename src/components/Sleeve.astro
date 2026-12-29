@@ -1,0 +1,12 @@
+---
+/** A cover. Your own file wins, then the official artwork. With neither, or if the artwork cannot load, the record itself shows. */
+import { Image } from 'astro:assets'; import Vinyl from './Vinyl.astro';
+import { cover, type Release } from '../lib/site';
+interface Props { release: Release; sizes?: string; eager?: boolean; class?: string; name?: boolean }
+const { release: r, sizes = '(min-width: 900px) 40vw, 90vw', eager, class: c, name } = Astro.props, img = cover(r.id), at = (n: number) => `${r.art!.src}/${n}x${n}bb.jpg`;
+---
+<div class:list={['sleeve', c, !img && !r.art && 'bare-record']} data-sleeve={r.id} style={name ? 'view-transition-name:sleeve' : undefined}>
+  {!img && <Vinyl release={r} />}
+  {img ? <Image src={img} alt={`${r.title} cover artwork`} widths={[320, 640, 960, 1400]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
+    : r.art && <img src={at(800)} srcset={[300, 600, 900, 1400].map((n) => `${at(n)} ${n}w`).join(', ')} sizes={sizes} width="1000" height="1000" alt={`${r.title} cover artwork`} loading={eager ? 'eager' : 'lazy'} decoding="async" data-remote />}
+</div>

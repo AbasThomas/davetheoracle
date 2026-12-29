@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "C:/Users/abasi/Desktop/davetheoracle",
+  "configFile": null,
+  "mode": "development",
+  "pid": 20708,
+  "startTime": "win32:639341458861462151",
+  "urls": {
+    "local": [
+      "http://localhost:5176/"
+    ],
+    "network": []
+  }
+}

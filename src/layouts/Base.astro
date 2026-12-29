@@ -1,0 +1,71 @@
+---
+import '../styles/main.css';
+import { ClientRouter } from 'astro:transitions';
+import { getImage } from 'astro:assets';
+import { DESCRIPTOR, NAME, cover, date, follow, list, listen, nav, releases, videos } from '../lib/site';
+import { booth, mirror, patch, pray, roof } from '../lib/dave';
+interface Props { title?: string; description?: string; tone?: string; page: string; schema?: Record<string, unknown> }
+const { title, description = 'DaveTheOracle is a rapper and singer from Lagos, Nigeria, and the founder of 20s World Collective. Music, shows, press and bookings.', tone = 'night', page, schema } = Astro.props;
+const site = Astro.site ?? Astro.url; // the live address, or this one if the config has not loaded
+const full = title ? `${title} | ${NAME}` : `${NAME} | Rapper and singer, Lagos`, here = Astro.url.pathname.replace(/\/$/, '') || '/', canonical = new URL(Astro.url.pathname, site), share = new URL('/share.jpg', site);
+const pic = async (src: ImageMetadata) => (await getImage({ src, width: Math.min(900, src.width), format: 'webp', quality: 80 })).src;
+const shown = Object.fromEntries(await Promise.all(Object.entries({ booth, mirror, patch, pray, roof }).map(async ([k, v]) => [k, await pic(v)]))) as Record<string, string>, face: Record<string, string> = { '/': 'roof', '/music': 'booth', '/shows': 'pray', '/label': 'patch', '/about': 'roof', '/media': 'mirror', '/press': 'pray', '/contact': 'mirror' };
+// everything the search and the player need to know, once per page
+const R = await releases(), V = await videos(), stock = { releases: R.map((r) => ({ id: r.id, title: r.title, by: list(r.artists), year: r.date.slice(0, 4), type: r.type, art: cover(r.id)?.src ?? (r.art ? `${r.art.src}/200x200bb.jpg` : ''), also: r.tracks.map((t) => t.title).join(' '), cue: { id: r.tracks[0].id, title: r.tracks[0].title, by: r.tracks[0].artists.join(', '), release: r.id, shape: r.tracks[0].shape, apple: r.links.apple } })), films: V.map((v) => ({ id: v.id, title: v.title, kind: v.kind, year: v.date.slice(0, 4), ratio: v.ratio })), pages: [['Home', '/'], ...nav] };
+const ld = schema ?? { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 'DaveTheOracle', alternateName: ['Dave The Oracle', 'DTO'], url: new URL('/', site).href, genre: ['Hip-Hop/Rap', 'Afropop'], foundingLocation: { '@type': 'City', name: 'Lagos' }, sameAs: [...listen, ...follow].map(([, u]) => u) };
+---
+<!doctype html>
+<html lang="en" data-tone={tone} transition:animate="none">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{full}</title><meta name="description" content={description} /><link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" /><meta property="og:title" content={full} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={share} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0a0d12" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="sitemap" href="/sitemap-index.xml" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
+  <script is:inline>document.documentElement.classList.add('js'); document.addEventListener('astro:before-swap', (e) => e.newDocument.documentElement.classList.add('js'));</script>
+  <ClientRouter />
+</head>
+<body data-page={page}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top" id="top">
+    <a class="mark gothic" href="/" aria-label="Dave The Oracle, home">Dave The Oracle</a>
+    <nav class="nav" aria-label="Main"><ul>{nav.filter(([n]) => ['Music', 'Shows', 'Label', 'Contact'].includes(n)).map(([n, u]) => <li><a href={u} aria-current={here.startsWith(u) ? 'page' : undefined}>{n}</a></li>)}</ul><i class="nav-line" aria-hidden="true"></i></nav>
+    <button class="find-btn" data-find aria-label="Find a song, film or page"><i aria-hidden="true"></i><span aria-hidden="true">Find</span></button>
+    <button class="snd" data-sound aria-pressed="false" aria-label="Score and sound design"><i class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span aria-hidden="true">Sound</span></button>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span class="menu-word"><span>Menu</span><span aria-hidden="true">Close</span></span></button>
+  </header>
+  <div class="menu" id="menu" inert>
+    <div class="menu-pics" aria-hidden="true">{Object.entries(shown).map(([k, u]) => <img data-src={u} data-pic={k} class={k === (face[here] ?? 'roof') ? 'on' : undefined} alt="" />)}</div>
+    <ul>{[['Home', '/'], ...nav].map(([n, u]) => <li><a href={u} data-face={face[u]} aria-current={here === u ? 'page' : undefined}><span class="gothic">{n}</span></a></li>)}</ul>
+    <p>{follow.map(([n, u]) => <a class="link" href={u} target="_blank" rel="noopener">{n}</a>)}</p>
+  </div>
+  <main id="main"><slot /></main>
+  <footer class="foot" data-theme="night">
+    <div class="foot-grid">
+      <p class="foot-line">{DESCRIPTOR}<br />Founder, 20s World Collective.</p>
+      <div><h2>Listen</h2><ul>{listen.map(([n, u]) => <li><a class="link" href={u} target="_blank" rel="noopener">{n}</a></li>)}</ul></div>
+      <div><h2>Follow</h2><ul>{follow.map(([n, u]) => <li><a class="link" href={u} target="_blank" rel="noopener">{n}</a></li>)}</ul></div>
+      <div><h2>Work with Dave</h2><ul><li><a class="link" href="/contact?for=shows">Show bookings</a></li><li><a class="link" href="/contact?for=press">Press</a></li><li><a class="link" href="/press">Press kit</a></li></ul></div>
+    </div>
+    <p class="foot-mark gothic" aria-hidden="true">Dave The Oracle</p>
+    <p class="foot-legal"><span>© {new Date().getFullYear()} DaveTheOracle</span><span>Previews and album art provided courtesy of iTunes</span></p>
+  </footer>
+  <aside class="player" id="player" aria-label="Player" transition:persist="player" hidden>
+    <a class="player-art" href="/music" tabindex="-1" aria-hidden="true"><img alt="" hidden /><i></i></a>
+    <a class="player-title" href="/music"><b></b><span></span></a>
+    <div class="player-keys"><button data-step="-1" aria-label="Previous release"><i class="step back" aria-hidden="true"></i></button><button class="play" data-toggle aria-label="Pause"><i class="pp" aria-hidden="true"></i></button><button data-step="1" aria-label="Next release"><i class="step" aria-hidden="true"></i></button></div>
+    <div class="wave" role="slider" tabindex="0" aria-label="Position in the preview" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+    <a class="player-full" target="_blank" rel="noopener" href="https://music.apple.com">Full song</a><button class="player-x" data-close aria-label="Close the player"><i aria-hidden="true"></i></button>
+  </aside>
+  <dialog class="find" id="find" aria-label="Find"><div class="find-in">
+    <label class="find-box"><span class="sr">Find a song, film or page</span><input type="search" placeholder="Song, film or page" autocomplete="off" spellcheck="false" /></label><button class="find-x" data-find-shut>Close</button>
+    <p class="sr" role="status" data-find-count></p><ul class="find-list"></ul><p class="find-none" hidden>Nothing by that name. Try a title, an artist or a year.</p>
+  </div></dialog>
+  <script type="application/json" id="stock" is:inline set:html={JSON.stringify(stock).replace(/</g, '\\u003c')} />
+  <dialog class="theatre" id="theatre" aria-label="Viewer"><div class="theatre-in"><div class="theatre-screen"></div><p><b></b><button data-shut>Close</button></p></div></dialog>
+  <svg class="lids" id="lids" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" transition:persist="lids"><path /><path /></svg>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="chip" id="chip" aria-hidden="true" transition:persist="chip"><span></span></div>
+  <script>import '../scripts/app';</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+---
+import '../src/styles/main.css';
+import { Image } from 'astro:assets';
+import artwork from './artwork.json';
+import { archive, cover, date, list, poster, releases, videos } from '../src/lib/site';
+const R = await releases(), V = await videos(), P = archive();
+const covers = R.map((r) => ({ slot: 'cover', id: r.id, name: r.title, note: `${list(r.artists)}, ${date(r.date, 'short')}`, img: cover(r.id), src: artwork.find((a) => a.id === r.id)?.source ?? r.links.apple, from: r.art ? 'Official art in use' : 'See the original', art: r.art?.src }));
+const stills = V.map((v) => ({ slot: 'poster', id: v.id, name: v.title, note: v.kind, img: poster(v.id), src: `https://www.youtube.com/watch?v=${v.id}`, from: 'See the film' }));
+const groups = [{ t: 'Track covers', c: '', items: covers }, { t: 'Film stills', c: 'film', items: stills }];
+---
+<!doctype html>
+<html lang="en" data-tone="night" class="seen"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" /><title>Picture desk</title></head>
+<body>
+  <main class="desk">
+    <header><div><h1 class="h1">Picture desk</h1><p class="body">Drop each picture on its place and it appears on the site. Ask Dave for the originals: they are sharper, and they come with his permission.</p></div><a class="btn" href="/">See the site</a></header>
+    <label class="many"><input type="file" accept="image/*" multiple data-many /><b>Drop several covers at once</b><span>Files named after the track are matched for you, like OJAKWU.jpg</span></label>
+    <p class="status" role="status" aria-live="polite">{covers.filter((c) => c.img).length} of {covers.length} covers added by you. {covers.filter((c) => c.art).length} more use the official artwork</p>
+    {groups.map((g) => <section><h2 class="h3">{g.t}</h2><div class:list={['slots', g.c]}>{g.items.map((s) => <div class="slot" data-slot={s.slot} data-id={s.id} data-name={s.name}>
+      <label><input type="file" accept="image/*" aria-label={`Add a picture for ${s.name}`} />{s.img ? <Image src={s.img} alt="" widths={[360]} sizes="360px" /> : 'art' in s && s.art ? <img src={`${s.art}/360x360bb.jpg`} alt="" loading="lazy" /> : <span>{s.slot === 'cover' ? 'Needs a file from Dave' : 'Drop a picture, or click to choose'}</span>}</label>
+      <p><b>{s.name}</b><span>{s.note}</span><small>{s.src && <a class="link" href={s.src} target="_blank" rel="noopener">{s.from}</a>}{s.img && <button type="button" data-remove>Remove</button>}</small></p></div>)}</div></section>)}
+    <section><h2 class="h3">Photo gallery</h2><div class="slots"><div class="slot" data-slot="photo" data-id="" data-name="Gallery"><label><input type="file" accept="image/*" multiple aria-label="Add photographs to the gallery" /><span>Drop photographs for the Media page</span></label><p><b>Add photographs</b><span>{P.length} in the gallery</span></p></div></div></section>
+  </main>
+  <script>
+    const status = document.querySelector('.status')!, slug = (s: string) => s.toLowerCase().replace(/\.\w+$/, '').normalize('NFKD').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), tell = (t: string) => { status.textContent = t; sessionStorage.setItem('desk', t); };
+    const was = sessionStorage.getItem('desk'); if (was) { status.textContent = `${was} ${status.textContent}`; setTimeout(() => sessionStorage.removeItem('desk'), 4000); }
+    const ask = async (q: string, body?: File, method = 'POST') => { const r = await fetch(`/__pictures?${q}`, { method, body }), j = await r.json(); if (!r.ok) throw new Error(j.message); return j.message as string; }, where = (slot: string, id: string) => `slot=${slot}&id=${encodeURIComponent(id)}`, later = () => setTimeout(() => location.reload(), 1800);
+    /** Hold every picture on the server, then save them in one go. */
+    const batch = async (jobs: [string, string, File][], failed: string[] = []) => { for (const [i, [slot, id, f]] of jobs.entries()) { status.textContent = `Adding ${i + 1} of ${jobs.length}`; try { await ask(`${where(slot, id)}&hold=1`, f); } catch { failed.push(f.name); } } const m = await ask('commit=1'); tell(`${m}${failed.length ? ` Not added: ${failed.join(', ')}.` : ''}`); later(); };
+    const drop = async (el: HTMLElement, list: File[]) => { const f = list.filter((x) => x.type.startsWith('image/')); if (!f.length) return void (status.textContent = 'That was a link, not a file. Save the picture first, then drop the file here.'); el.classList.add('busy'); try { if (el.dataset.slot === 'photo') await batch(f.map((x, i) => ['photo', slug(x.name).slice(0, 60) || `photo-${Date.now()}-${i}`, x])); else { tell(`${el.dataset.name}: ${await ask(where(el.dataset.slot!, el.dataset.id!), f[0])}.`); later(); } } catch (e) { status.textContent = (e as Error).message; } el.classList.remove('busy'); };
+    const zone = (el: HTMLElement, go: (f: File[]) => void) => { const i = el.querySelector('input')!; i.addEventListener('change', () => go([...i.files!])); el.addEventListener('dragover', (e) => { e.preventDefault(); el.classList.add('over'); }); el.addEventListener('dragleave', () => el.classList.remove('over')); el.addEventListener('drop', (e) => { e.preventDefault(); e.stopPropagation(); el.classList.remove('over'); go([...e.dataTransfer!.files]); }); };
+    addEventListener('dragover', (e) => e.preventDefault()); addEventListener('drop', (e) => e.preventDefault());
+    document.querySelectorAll<HTMLElement>('.slot').forEach((el) => { zone(el, (f) => void drop(el, f)); el.querySelector('[data-remove]')?.addEventListener('click', async () => { await ask(where(el.dataset.slot!, el.dataset.id!), undefined, 'DELETE'); tell(`${el.dataset.name}: removed.`); later(); }); });
+    zone(document.querySelector<HTMLElement>('.many')!, (files) => { const covers = [...document.querySelectorAll<HTMLElement>('[data-slot="cover"]')].sort((a, b) => b.dataset.id!.length - a.dataset.id!.length), missed: string[] = [], jobs: [string, string, File][] = []; for (const f of files.filter((x) => x.type.startsWith('image/'))) { const s = slug(f.name), c = covers.find((x) => s === x.dataset.id || s === slug(`${x.dataset.name}.x`) || s.replace(/-/g, '') === x.dataset.id!.replace(/-/g, '')) ?? covers.find((x) => `-${s}-`.includes(`-${x.dataset.id}-`)); if (c) jobs.push(['cover', c.dataset.id!, f]); else missed.push(f.name); } if (jobs.length) void batch(jobs, missed); else status.textContent = `No track matches ${missed.join(', ') || 'that'}. Drop it on its own place below.`; });
+  </script>
+  <style is:global>
+    .desk { padding: 48px var(--m) 120px; display: grid; gap: 40px; } .desk header { display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; } .desk header .body { margin-top: 14px; } .desk section { display: grid; gap: 18px; }
+    .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 30px var(--gap); } .slots.wide { grid-template-columns: repeat(auto-fill, minmax(280px, 400px)); } .slots.film label { aspect-ratio: 16/9; }
+    .slot { min-width: 0; } .slot label { display: grid; place-items: center; aspect-ratio: 1; background: var(--coal); border: 1px dashed #4a4f53; cursor: pointer; text-align: center; color: var(--soft); overflow: hidden; } .slot label > span { padding: 20px; } .slot img { width: 100%; height: 100%; object-fit: cover; } .slot input, .many input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .slot:is(:hover, .over, :focus-within) label, .many:is(:hover, .over, :focus-within) { border-color: var(--ember); color: var(--bone); } .slot.busy { opacity: .5; } .slot p { padding-top: 12px; display: grid; } .slot p b { font-weight: 500; } .slot p span { color: var(--soft); } .slot small { display: flex; justify-content: space-between; font-size: .95rem; margin-top: 6px; } .slot small button:hover { color: var(--ember); }
+    .many { border: 1px dashed #4a4f53; padding: 30px; display: grid; cursor: pointer; } .many b { font-weight: 500; font-size: var(--t3); } .many span { color: var(--soft); } .status { position: sticky; top: 0; z-index: 2; background: var(--night); padding: 14px 0; border-bottom: 1px solid var(--line); }
+  </style>
+</body></html>

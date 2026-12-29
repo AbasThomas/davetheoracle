@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro'; import Lines from '../components/Lines.astro';
+import { date, shows } from '../lib/site';
+const { upcoming, past } = await shows(), stage = past.filter((s) => s.kind === 'stage'), session = past.filter((s) => s.kind === 'session');
+const schema = upcoming.length ? { '@context': 'https://schema.org', '@graph': upcoming.map((s) => ({ '@type': 'MusicEvent', name: s.name, startDate: s.date, location: { '@type': 'Place', name: s.venue, address: `${s.city}, ${s.country}` }, performer: { '@type': 'MusicGroup', name: 'DaveTheOracle' }, ...(s.tickets && { offers: { '@type': 'Offer', url: s.tickets } }) })) } : undefined;
+---
+<Base title="Shows" page="shows" schema={schema} description="DaveTheOracle live: upcoming shows, past performances and booking enquiries.">
+  <section class="page-head pad" data-theme="dark"><Lines as="h1" class="h0">Shows</Lines></section>
+  {upcoming.length > 0 && <section class="upcoming pad" data-theme="dark"><ul>{upcoming.map((s) => <li><time datetime={s.date}><b>{Number(s.date.slice(8))}</b><span>{date(s.date.slice(0, 7))}</span></time><div><h2 class="h2">{s.name}</h2><p>{s.venue}, {s.city}, {s.country}</p>{s.detail && <p class="soft">{s.detail}</p>}</div>{s.tickets && <a class="btn" href={s.tickets} target="_blank" rel="noopener" data-magnet>Get tickets</a>}</li>)}</ul></section>}
+  <section class="diary pad grid" data-theme="dark">
+    <div class="diary-l"><Lines class="h1">{upcoming.length ? 'Book another date.' : 'No public dates are announced.'}</Lines><p class="body">Choose a date to start a booking enquiry. The form opens with that date filled in, and availability is confirmed by reply.</p><a class="link" href="/contact?for=shows">Enquire without a date</a></div>
+    <div class="cal" id="cal" data-booked={JSON.stringify(upcoming.map((s) => s.date))}><div class="cal-top"><button data-m="-1" aria-label="Previous month">Back</button><p aria-live="polite"></p><button data-m="1" aria-label="Next month">Next</button></div><div class="cal-days" aria-hidden="true">{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => <span>{d}</span>)}</div><div class="cal-grid"></div><noscript><p>Please use the contact page to enquire about a date.</p></noscript></div>
+  </section>
+  <section class="history pad" data-theme="light">
+    <Lines class="h2">Past shows</Lines>
+    <ul class="bills">{stage.map((s) => <li><time datetime={s.date}>{date(s.date)}</time><div><b>{s.name}</b><p>{[s.venue, s.city, s.country].filter(Boolean).join(', ')}</p><p class="soft">{s.detail}</p></div>{s.link && <a class="link" href={s.link} target="_blank" rel="noopener">Event page</a>}</li>)}</ul>
+    <h3 class="h3">Sessions and television</h3>
+    <ul class="sessions">{session.map((s) => <li><button data-video={s.video} data-title={s.name} data-ratio="1.778" data-cursor="Play"><time datetime={s.date}>{date(s.date, 'short')}</time><b>{s.name}</b><span>{s.detail}</span><i>Watch</i></button></li>)}</ul>
+  </section>
+</Base>

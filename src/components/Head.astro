@@ -1,0 +1,6 @@
+---
+/** A heading that rises line by line. `gothic` sets it in the blackletter: our words only, never a release title. */
+interface Props { as?: 'h1' | 'h2' | 'h3' | 'p'; size?: 'h0' | 'h1' | 'h2' | 'h3'; plain?: boolean; class?: string }
+const { as: Tag = 'h2', size = 'h1', plain, class: c } = Astro.props;
+---
+<Tag class:list={['rise', size, !plain && 'gothic', c]} data-split><slot /></Tag>

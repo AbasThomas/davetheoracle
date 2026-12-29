@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import { date, poster, type Release, type Video } from '../lib/site';
+import { irisPaths, sleeveLook } from '../lib/iris';
+interface Props { video: Video; release?: Release; class?: string }
+const { video: v, release: r, class: c } = Astro.props; const img = poster(v.id);
+const t = r?.tracks.find((x) => v.title.toLowerCase().startsWith(x.title.toLowerCase())) ?? r?.tracks[0];
+const rings = t ? [{ shape: t.shape, low: t.low, bpm: t.bpm, loud: t.loud }] : [{ shape: '345678987654345678987654345678987654345678987654', low: 0.7, bpm: 100, loud: 0.12 }], look = sleeveLook(v.date, 1, v.id);
+---
+<button class:list={['tile', c]} data-video={v.id} data-ratio={v.ratio} data-title={v.title} data-cursor="Play" data-kind={v.kind}>
+  <span class="tile-art" style={`--bg:${look.bg};--fg:${look.fg}`}>
+    {img ? <Image src={img} alt="" widths={[480, 960]} sizes="(min-width: 900px) 40vw, 80vw" /> : <svg viewBox="-39 0 178 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-iris={JSON.stringify(rings)} data-form={look.form}>{irisPaths(rings, undefined, look.form).map((d) => <path d={d} fill="currentColor" fill-rule="evenodd" />)}</svg>}
+    <i class="tile-play" aria-hidden="true"></i>
+  </span>
+  <span class="tile-text"><b>{v.title}</b><span>{v.kind}{v.credit && `. ${v.credit}`}</span><time datetime={v.date}>{date(v.date, 'short')}</time></span>
+</button>

@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro'; import Sleeve from '../../components/Sleeve.astro'; import Lines from '../../components/Lines.astro'; import PlayButton from '../../components/PlayButton.astro'; import VideoTile from '../../components/VideoTile.astro';
+import { date, len, list, listen, releases, videos } from '../../lib/site';
+export async function getStaticPaths() { const R = await releases(); return R.map((r, i) => ({ params: { id: r.id }, props: { r, prev: R[i - 1] ?? R.at(-1), next: R[i + 1] ?? R[0] } })); }
+const { r, prev, next } = Astro.props, V = (await videos()).filter((v) => v.release === r.id), total = r.tracks.reduce((a, t) => a + t.ms, 0);
+const schema = { '@context': 'https://schema.org', '@type': 'MusicAlbum', name: r.title, byArtist: r.artists.map((name) => ({ '@type': 'MusicGroup', name })), datePublished: r.date, numTracks: r.tracks.length, url: r.links.apple, track: r.tracks.map((t) => ({ '@type': 'MusicRecording', name: t.title, duration: `PT${Math.round(t.ms / 1000)}S` })) };
+---
+<Base title={r.title} page="release" schema={schema} description={`${r.title} by ${list(r.artists)}. ${r.type}, released ${date(r.date)}. ${r.note}`.trim()}>
+  <section class="release pad grid" data-theme="dark">
+    <div class="release-art" data-expose><Sleeve release={r} name eager sizes="(min-width: 900px) 48vw, 100vw" /></div>
+    <div class="release-text">
+      <Lines as="h1" class="h1">{r.title}</Lines>
+      <p class="release-by">{list(r.artists)}</p>
+      {r.note && <p class="body">{r.note}</p>}
+      <ol class="tracks">{r.tracks.map((t, i) => <li data-track={t.id}><PlayButton release={r} track={i} bare /><span><b>{t.title}</b>{(t.feat.length > 0 || t.artists.join() !== r.artists.join()) && <span class="soft">{list(t.artists)}{t.feat.length > 0 && ` with ${list(t.feat)}`}</span>}</span>{t.explicit && <abbr title="Explicit">E</abbr>}<time>{len(t.ms)}</time></li>)}</ol>
+      <div class="acts"><a class="btn" href={r.links.apple} target="_blank" rel="noopener" data-magnet>Apple Music</a><a class="btn quiet" href={r.links.spotify ?? listen[0][1]} target="_blank" rel="noopener" data-magnet>Spotify</a></div>
+      <dl class="facts"><div><dt>Format</dt><dd>{r.type}</dd></div><div><dt>Released</dt><dd>{date(r.date)}</dd></div><div><dt>Length</dt><dd>{len(total)}</dd></div>{r.producers && <div><dt>Production</dt><dd>{r.producers}</dd></div>}<div><dt>Rights</dt><dd>{r.line}</dd></div>{r.label && <div><dt>Label</dt><dd><a class="link" href="/label">20s World Collective</a></dd></div>}</dl>
+    </div>
+  </section>
+  {V.length > 0 && <section class="release-films pad" data-theme="dark"><Lines class="h2">On film</Lines><div class={`films n${Math.min(V.length, 2)}`}>{V.map((v) => <VideoTile video={v} release={r} />)}</div></section>}
+  <nav class="turn" aria-label="More releases" data-theme="light"><a href={`/music/${prev.id}`} data-row={prev.id}><span>Previous</span><b>{prev.title}</b></a><a href={`/music/${next.id}`}><span>Next</span><b>{next.title}</b></a></nav>
+</Base>

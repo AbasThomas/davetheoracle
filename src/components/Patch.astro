@@ -1,0 +1,7 @@
+---
+/** The 20s World Collective patch. With WebGL the stitching is lit in relief and answers the pointer; without it, the picture stands. */
+import { Image, getImage } from 'astro:assets'; import { patch } from '../lib/dave';
+interface Props { class?: string; eager?: boolean; decorative?: boolean }
+const { class: c, eager, decorative } = Astro.props, tex = (await getImage({ src: patch, width: 1216, format: 'webp', quality: 90 })).src;
+---
+<div class:list={['patch', c]} data-patch={tex}><Image src={patch} alt={decorative ? '' : 'Embroidered 20s World Collective patch. It reads: Never stop creating. Keep that wild dream alive.'} widths={[480, 800, 1216]} sizes="(min-width: 900px) 50vw, 90vw" loading={eager ? 'eager' : 'lazy'} /></div>

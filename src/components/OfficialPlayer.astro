@@ -1,0 +1,6 @@
+---
+import type { Release } from '../lib/site';
+interface Props { release: Release; wait?: boolean }
+const { release: r, wait } = Astro.props, src = r.links.apple.replace('https://music.apple.com', 'https://embed.music.apple.com') + '?theme=dark';
+---
+<iframe class="apple" src={wait ? undefined : src} data-src={wait ? src : undefined} title={`${r.title}: official cover and player, Apple Music`} height="450" loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>

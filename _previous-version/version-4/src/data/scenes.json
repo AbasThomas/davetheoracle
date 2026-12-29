@@ -1,0 +1,237 @@
+[
+  {
+    "id": "stage",
+    "credit": "Ladislav Bona",
+    "url": "https://unsplash.com/photos/greyscale-photo-of-microphone-near-spotlight-io2UTMTJS-Y",
+    "focal": [
+      0.51,
+      0.55
+    ],
+    "fx": "beam",
+    "tint": "cold",
+    "lamps": [
+      [
+        0.619,
+        0.622,
+        1,
+        0
+      ],
+      [
+        0.409,
+        0.752,
+        1.5,
+        0
+      ],
+      [
+        0.092,
+        1.0,
+        1.6,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "dusk",
+    "credit": "Zenith Wogwugwu",
+    "url": "https://unsplash.com/photos/vehicles-on-roadway-during-daytime-DIYzsdvFxQw",
+    "focal": [
+      0.44,
+      0.45
+    ],
+    "fx": "none",
+    "tint": "warm",
+    "lamps": [
+      [
+        0.453,
+        0.713,
+        1.5,
+        1
+      ],
+      [
+        0.31,
+        0.71,
+        0.8,
+        1
+      ],
+      [
+        0.422,
+        0.348,
+        1.3,
+        1
+      ],
+      [
+        0.529,
+        0.55,
+        0.6,
+        1
+      ],
+      [
+        0.29,
+        0.455,
+        1.1,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "night",
+    "credit": "Seun Idowu",
+    "url": "https://unsplash.com/photos/time-lapse-photography-of-city-lights-during-night-time-0EhDwwtMDks",
+    "focal": [
+      0.5,
+      0.44
+    ],
+    "fx": "flow",
+    "tint": "cold",
+    "lamps": [
+      [
+        0.869,
+        0.42,
+        1.2,
+        2
+      ],
+      [
+        0.74,
+        0.408,
+        1,
+        2
+      ],
+      [
+        0.62,
+        0.408,
+        0.5,
+        2
+      ],
+      [
+        0.158,
+        0.515,
+        0.6,
+        1
+      ],
+      [
+        0.196,
+        0.515,
+        0.6,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "danfo",
+    "credit": "Sheyi Owolabi",
+    "url": "https://unsplash.com/photos/yellow-vehicles-during-daytime-WSu7qcT3rVg",
+    "focal": [
+      0.4,
+      0.4
+    ],
+    "fx": "rain",
+    "tint": "dim",
+    "lamps": [
+      [
+        0.466,
+        0.303,
+        1.1,
+        1
+      ],
+      [
+        0.549,
+        0.303,
+        1.1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "shore",
+    "credit": "Peace Itimi",
+    "url": "https://unsplash.com/photos/sea-near-the-city-during-daytime-gOdPARdRUtQ",
+    "focal": [
+      0.53,
+      0.3
+    ],
+    "fx": "water",
+    "tint": "dim",
+    "lamps": []
+  },
+  {
+    "id": "crowd",
+    "credit": "ActionVance",
+    "url": "https://unsplash.com/photos/crowd-facing-lighted-stage-eXVd7gDPO9A",
+    "focal": [
+      0.62,
+      0.45
+    ],
+    "fx": "beam",
+    "tint": "warm",
+    "lamps": [
+      [
+        0.543,
+        0.952,
+        1.3,
+        0
+      ],
+      [
+        0.72,
+        0.888,
+        1.4,
+        0
+      ],
+      [
+        0.845,
+        0.92,
+        0.8,
+        1
+      ],
+      [
+        0.853,
+        0.4,
+        1,
+        1
+      ],
+      [
+        0.6,
+        0.42,
+        1.6,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "voice",
+    "credit": "Brunxs",
+    "url": "https://unsplash.com/photos/low-light-stage-microphone-photography-dtqlaz4HyHw",
+    "focal": [
+      0.5,
+      0.42
+    ],
+    "fx": "beam",
+    "tint": "none",
+    "lamps": [
+      [
+        0.53,
+        1.0,
+        1.4,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "studio",
+    "credit": "Jonathan Velasquez",
+    "url": "https://unsplash.com/photos/macro-photography-of-silver-and-black-studio-microphone-condenser-c1ZN57GfDB0",
+    "focal": [
+      0.68,
+      0.45
+    ],
+    "fx": "none",
+    "tint": "none",
+    "lamps": [
+      [
+        0.056,
+        0.572,
+        0.5,
+        2
+      ]
+    ]
+  }
+]

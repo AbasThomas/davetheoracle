@@ -1,0 +1,7 @@
+---
+/** A record without its sleeve. It stands in wherever a cover has not been supplied, and never pretends to be one. */
+import { list, type Release } from '../lib/site';
+interface Props { release: Release }
+const { release: r } = Astro.props, tones = ['#ee5a1c', '#d3d2d6', '#e4452b', '#e8e4da'], n = [...r.id].reduce((a, c) => a + c.charCodeAt(0), 0);
+---
+<span class="vinyl" style={`--ink:${tones[n % 4]};--turn:${n % 360}deg`} aria-hidden="true"><i></i><span class="vinyl-label"><b>{r.title}</b><small>{list(r.artists)}</small></span></span>

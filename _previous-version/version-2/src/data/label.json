@@ -1,0 +1,55 @@
+{
+  "name": "20s World Collective",
+  "artists": [
+    {
+      "name": "DaveTheOracle",
+      "role": "Founder and artist",
+      "url": "/about"
+    },
+    {
+      "name": "DaniTheeGreatt",
+      "role": "Artist",
+      "url": "https://music.apple.com/ng/artist/danitheegreatt/1843769352"
+    }
+  ],
+  "releases": [
+    {
+      "id": "location-time",
+      "title": "LOCATION/TIME",
+      "artists": [
+        "DaniTheeGreatt"
+      ],
+      "date": "2026-12-11",
+      "url": "https://music.apple.com/ng/album/6841767113"
+    },
+    {
+      "id": "bounce-riddim",
+      "title": "BOUNCE RIDDIM",
+      "artists": [
+        "DaniTheeGreatt"
+      ],
+      "date": "2026-09-18",
+      "url": "https://music.apple.com/ng/album/6807518384"
+    }
+  ],
+  "news": [
+    {
+      "date": "2026-12-11",
+      "title": "Two releases on one day",
+      "text": "MANYA, by scottyolorin, DaveTheOracle and WAVE$TAR, arrives alongside DaniTheeGreatt’s LOCATION/TIME.",
+      "url": "/music/manya"
+    },
+    {
+      "date": "2026-11-20",
+      "title": "ME vs ME is out",
+      "text": "Four songs by DaveTheOracle, credited to the collective alone.",
+      "url": "/music/me-vs-me"
+    },
+    {
+      "date": "2026-10-23",
+      "title": "A first collective project is planned",
+      "text": "DaveTheOracle tells THE ROOM that a joint 20s World Collective project is on the way.",
+      "url": "https://www.youtube.com/watch?v=BEyhf_lYvAk"
+    }
+  ]
+}

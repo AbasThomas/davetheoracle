@@ -1,0 +1,1273 @@
+[
+  {
+    "id": "prayer",
+    "title": "PRAYER",
+    "artists": [
+      "DaveTheOracle"
+    ],
+    "type": "Single",
+    "date": "2026-12-25",
+    "line": "℗ 2026 DaveTheOracle",
+    "label": false,
+    "note": "The closing release of 2026, out on Christmas Day. DaveTheOracle looks back on a life he no longer wants to return to, and asks for prayer for the people still living it.",
+    "producers": "9verca, Firebanga, Mobolab0",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/6851093230",
+      "spotify": "https://open.spotify.com/album/2legRRqm3iIsfbLVzuNL6u"
+    },
+    "tracks": [
+      {
+        "id": 6851093231,
+        "title": "PRAYER",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 129628,
+        "explicit": true,
+        "bpm": 121,
+        "loud": 0.222,
+        "air": 0.094,
+        "low": 0.829,
+        "shape": "777788778778778889788878887888977887887776886676"
+      }
+    ],
+    "art": {
+      "src": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1f/be/9b/1fbe9b8d-f54b-092e-3c62-0fb7e935dae6/720534247312-copy-66df985c.png",
+      "tone": "#2f2f30"
+    }
+  },
+  {
+    "id": "manya",
+    "title": "MANYA",
+    "artists": [
+      "scottyolorin",
+      "DaveTheOracle",
+      "WAVE$TAR"
+    ],
+    "type": "Single",
+    "date": "2026-12-11",
+    "line": "℗ 2026 scottyolorin / Starlife Records / 20s World Collective",
+    "label": true,
+    "note": "With scottyolorin and WAVE$TAR, released in December 2026.",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/6844372438",
+      "spotify": "https://open.spotify.com/album/7sCr2AzWcCbJXxGSRETCnv"
+    },
+    "tracks": [
+      {
+        "id": 6844372441,
+        "title": "MANYA",
+        "artists": [
+          "scottyolorin",
+          "WAVE$TAR",
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 175636,
+        "explicit": false,
+        "bpm": 110,
+        "loud": 0.205,
+        "air": 0.157,
+        "low": 0.665,
+        "shape": "544324444424354442344444233577668558668945656785"
+      }
+    ],
+    "spotify": "2PqhvrDCrPuut8UtsL8Hhd"
+  },
+  {
+    "id": "e-dey-my-head",
+    "title": "E DEY MY HEAD !",
+    "artists": [
+      "DaveTheOracle",
+      "DaniTheeGreatt"
+    ],
+    "type": "Single",
+    "date": "2026-12-02",
+    "line": "℗ 2026 DaveTheOracle",
+    "label": false,
+    "note": "",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/6840885541",
+      "spotify": "https://open.spotify.com/album/5G8mw3QpiAVzpOKQEiXLCR"
+    },
+    "tracks": [
+      {
+        "id": 6840885542,
+        "title": "E DEY MY HEAD",
+        "artists": [
+          "DaveTheOracle",
+          "DaniTheeGreatt"
+        ],
+        "feat": [],
+        "ms": 164106,
+        "explicit": false,
+        "bpm": 100,
+        "loud": 0.224,
+        "air": 0.093,
+        "low": 0.824,
+        "shape": "111222212222123688877667888576678886768889776688"
+      },
+      {
+        "id": 6840885543,
+        "title": "OJAKWU",
+        "artists": [
+          "DaveTheOracle",
+          "DaniTheeGreatt"
+        ],
+        "feat": [],
+        "ms": 144098,
+        "explicit": false,
+        "bpm": 124,
+        "loud": 0.317,
+        "air": 0.094,
+        "low": 0.768,
+        "shape": "333223564544546454544454689999899999889998899989"
+      }
+    ],
+    "art": {
+      "src": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cf/d1/a5/cfd1a55b-503a-141f-31ec-bb1c1d6c621a/711209837686-copy-f8421027.png",
+      "tone": "#3b3b3a"
+    }
+  },
+  {
+    "id": "activate-2-0",
+    "title": "Activate 2.0",
+    "artists": [
+      "DaveTheOracle",
+      "DaniTheeGreatt",
+      "Roets",
+      "De Formule"
+    ],
+    "type": "Single",
+    "date": "2026-11-27",
+    "line": "℗ 2026 De Formule / 20s World Collective",
+    "label": true,
+    "note": "",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/6788092290",
+      "spotify": "https://open.spotify.com/album/31zxV1tvEmtRWlbSNiiWyr"
+    },
+    "tracks": [
+      {
+        "id": 6788092291,
+        "title": "Activate 2.0",
+        "artists": [
+          "DaveTheOracle",
+          "DaniTheeGreatt",
+          "Roets"
+        ],
+        "feat": [
+          "De Formule"
+        ],
+        "ms": 132923,
+        "explicit": false,
+        "bpm": 130,
+        "loud": 0.145,
+        "air": 0.141,
+        "low": 0.637,
+        "shape": "556654655645846754754754745764843755954755865746"
+      }
+    ],
+    "spotify": "4wwP3hSaKSQNRpRx71lIEz"
+  },
+  {
+    "id": "find-out",
+    "title": "FIND OUT",
+    "artists": [
+      "Coldstay10toes",
+      "DaveTheOracle",
+      "DaniTheeGreatt"
+    ],
+    "type": "Feature",
+    "date": "2026-11-27",
+    "line": "℗ 2026 YSSLUXURYENTERTAINMENT / 20s World Collective",
+    "label": true,
+    "note": "",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/6836787609",
+      "spotify": "https://open.spotify.com/track/3qkpdoH2oNbd5wGi0aKk6P"
+    },
+    "tracks": [
+      {
+        "id": 6836787610,
+        "title": "FIND OUT",
+        "artists": [
+          "Coldstay10toes"
+        ],
+        "feat": [
+          "DaveTheOracle",
+          "DaniTheeGreatt"
+        ],
+        "ms": 168960,
+        "explicit": true,
+        "bpm": 125,
+        "loud": 0.256,
+        "air": 0.148,
+        "low": 0.651,
+        "shape": "869688754787666566655788776777765577765656755578"
+      }
+    ],
+    "spotify": "3qkpdoH2oNbd5wGi0aKk6P"
+  },
+  {
+    "id": "me-vs-me",
+    "title": "ME vs ME",
+    "artists": [
+      "DaveTheOracle"
+    ],
+    "type": "EP",
+    "date": "2026-11-20",
+    "line": "℗ 2026 20s World Collective",
+    "label": true,
+    "note": "A four-song EP released in November 2026, with Tobby BadAss and Semzi.",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/6834674084",
+      "spotify": "https://open.spotify.com/album/7s1hGiMRKQB6KnDGYZH2n1"
+    },
+    "tracks": [
+      {
+        "id": 6834674085,
+        "title": "DiE FoR NOTHING",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 167940,
+        "explicit": true,
+        "bpm": 105,
+        "loud": 0.135,
+        "air": 0.135,
+        "low": 0.602,
+        "shape": "565521222122126496533268631235566523539662336876"
+      },
+      {
+        "id": 6834674086,
+        "title": "Look Bacc",
+        "artists": [
+          "DaveTheOracle",
+          "Tobby BadAss"
+        ],
+        "feat": [],
+        "ms": 124416,
+        "explicit": false,
+        "bpm": 110,
+        "loud": 0.116,
+        "air": 0.089,
+        "low": 0.779,
+        "shape": "111111122221126424535633444587776578698567877765"
+      },
+      {
+        "id": 6834674207,
+        "title": "Nonstop",
+        "artists": [
+          "DaveTheOracle",
+          "Semzi"
+        ],
+        "feat": [],
+        "ms": 114051,
+        "explicit": false,
+        "bpm": 120,
+        "loud": 0.137,
+        "air": 0.136,
+        "low": 0.565,
+        "shape": "334423432532332543343253264776546767568469358788"
+      },
+      {
+        "id": 6834674208,
+        "title": "Popstar",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 137195,
+        "explicit": true,
+        "bpm": 105,
+        "loud": 0.053,
+        "air": 0.154,
+        "low": 0.585,
+        "shape": "211221231122123222211441222124575847965766759486"
+      }
+    ],
+    "spotify": "2uebFQ5Hfte6SVHo8V3wY7"
+  },
+  {
+    "id": "wetin-sup",
+    "title": "Wetin Sup!",
+    "artists": [
+      "DaniTheeGreatt",
+      "Makopelly",
+      "DaveTheOracle"
+    ],
+    "type": "Single",
+    "date": "2026-11-13",
+    "line": "℗ 2026 DaniTheeGreatt",
+    "label": false,
+    "note": "",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/6832810862",
+      "spotify": "https://open.spotify.com/album/6qImNDTqOhDeJUTIXU5Wrl"
+    },
+    "tracks": [
+      {
+        "id": 6832810863,
+        "title": "Wetin Sup!",
+        "artists": [
+          "DaniTheeGreatt",
+          "Makopelly",
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 127624,
+        "explicit": true,
+        "bpm": 122,
+        "loud": 0.073,
+        "air": 0.169,
+        "low": 0.516,
+        "shape": "122221032231342744654753666755679777786567697666"
+      }
+    ],
+    "art": {
+      "src": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fb/a8/9e/fba89ec1-da8d-cf6d-4e6e-2e0782c7c978/711209520700-copy-a27606fa.png",
+      "tone": "#001548"
+    }
+  },
+  {
+    "id": "die-for-nothing",
+    "title": "DiE FoR NOTHING",
+    "artists": [
+      "DaveTheOracle"
+    ],
+    "type": "Single",
+    "date": "2026-11-06",
+    "line": "℗ 2026 20s World Collective",
+    "label": true,
+    "note": "",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/6831441205",
+      "spotify": "https://open.spotify.com/album/4OvK8baJzBPHX8DIoLnJkN"
+    },
+    "tracks": [
+      {
+        "id": 6831441206,
+        "title": "DiE FoR NOTHING",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 167940,
+        "explicit": true,
+        "bpm": 105,
+        "loud": 0.135,
+        "air": 0.135,
+        "low": 0.602,
+        "shape": "565521222122126496533268631235566523539662336876"
+      }
+    ],
+    "art": {
+      "src": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/40/9b/6c/409b6c69-9b74-cfb3-154f-3467f66c1962/711209470999-copy-e2c71e37.png",
+      "tone": "#143c43"
+    }
+  },
+  {
+    "id": "swag-up",
+    "title": "Swag Up",
+    "artists": [
+      "Tobi Nation",
+      "Teee dollar",
+      "scottyolorin",
+      "DaveTheOracle"
+    ],
+    "type": "Feature",
+    "date": "2026-11-05",
+    "line": "℗ 2026 Doki Music",
+    "label": false,
+    "note": "",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/6829843460",
+      "spotify": "https://open.spotify.com/album/4QBs4LMzsNObQnFtNDeFCc"
+    },
+    "tracks": [
+      {
+        "id": 6829843463,
+        "title": "Swag Up",
+        "artists": [
+          "Tobi Nation",
+          "Teee dollar"
+        ],
+        "feat": [
+          "scottyolorin",
+          "DaveTheOracle"
+        ],
+        "ms": 133565,
+        "explicit": true,
+        "bpm": 115,
+        "loud": 0.287,
+        "air": 0.104,
+        "low": 0.696,
+        "shape": "884745697454687546559746476975455786466688462659"
+      }
+    ],
+    "spotify": "2GxOxoX3CS2f5I7MPx05Gb"
+  },
+  {
+    "id": "go-too-far",
+    "title": "go too far",
+    "artists": [
+      "ARTSALGHUL",
+      "Zen Univrse",
+      "DaveTheOracle"
+    ],
+    "type": "Single",
+    "date": "2026-10-21",
+    "line": "℗ 2026 japtain cack records, LLC",
+    "label": false,
+    "note": "",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/6818773737",
+      "spotify": "https://open.spotify.com/album/6Y8QBgXPiPq1LU0iIfeWco"
+    },
+    "tracks": [
+      {
+        "id": 6818773738,
+        "title": "go too far",
+        "artists": [
+          "ARTSALGHUL",
+          "Zen Univrse",
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 129375,
+        "explicit": true,
+        "bpm": 128,
+        "loud": 0.195,
+        "air": 0.135,
+        "low": 0.532,
+        "shape": "454444445433554444344476745769767769746849867749"
+      }
+    ],
+    "art": {
+      "src": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e2/06/6a/e2066a58-ce67-e958-729c-c9620c4f41b6/2436D4A1-796B-45A2-B168-BF645369E15D.PNG-copy-17c1184b.png",
+      "tone": "#4a241c"
+    }
+  },
+  {
+    "id": "top-swag",
+    "title": "Top Swag",
+    "artists": [
+      "WAVE$TAR",
+      "scottyolorin",
+      "DaveTheOracle"
+    ],
+    "type": "Single",
+    "date": "2026-10-16",
+    "line": "℗ 2026 Starlife Ent / 20s World Collective / scottyolorin",
+    "label": true,
+    "note": "With WAVE$TAR and scottyolorin.",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/6822493535",
+      "spotify": "https://open.spotify.com/album/7kmtp8xQRcKiHEdNWelgCW"
+    },
+    "tracks": [
+      {
+        "id": 6822493541,
+        "title": "Top Swag",
+        "artists": [
+          "WAVE$TAR",
+          "scottyolorin",
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 197778,
+        "explicit": true,
+        "bpm": 108,
+        "loud": 0.181,
+        "air": 0.169,
+        "low": 0.512,
+        "shape": "766856776686566845856674695469769767879889665666"
+      }
+    ],
+    "art": {
+      "src": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/03/40/36/03403672-20a2-5533-84b9-fdb810673a31/885288811476.jpg",
+      "tone": "#352e3a"
+    }
+  },
+  {
+    "id": "designer",
+    "title": "Designer",
+    "artists": [
+      "Young Beejay",
+      "DaveTheOracle"
+    ],
+    "type": "Feature",
+    "date": "2026-10-07",
+    "line": "℗ 2026 Hundo Records",
+    "label": false,
+    "note": "",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/6819152853"
+    },
+    "tracks": [
+      {
+        "id": 6819152858,
+        "title": "Designer",
+        "artists": [
+          "Young Beejay"
+        ],
+        "feat": [
+          "DaveTheOracle"
+        ],
+        "ms": 182465,
+        "explicit": true,
+        "bpm": 132,
+        "loud": 0.335,
+        "air": 0.107,
+        "low": 0.824,
+        "shape": "674679776767995765659756759881244548967668798567"
+      }
+    ],
+    "art": {
+      "src": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bb/41/c2/bb41c2d7-eaf8-fce7-8037-d4b0bfe82b2c/5064090494649_cover.jpg",
+      "tone": "#33270f"
+    }
+  },
+  {
+    "id": "online-talk",
+    "title": "Online Talk",
+    "artists": [
+      "DaveTheOracle"
+    ],
+    "type": "Single",
+    "date": "2026-09-30",
+    "line": "℗ 2026 20s World Collective",
+    "label": true,
+    "note": "Recorded in a single take, with no chorus.",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/6816116756",
+      "spotify": "https://open.spotify.com/album/23NswKbfQkSVi7WP3sG5Pe"
+    },
+    "tracks": [
+      {
+        "id": 6816116757,
+        "title": "Online Talk",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 103770,
+        "explicit": false,
+        "bpm": 123,
+        "loud": 0.383,
+        "air": 0.05,
+        "low": 0.892,
+        "shape": "565889888877788888879887617778888887868888887988"
+      }
+    ],
+    "art": {
+      "src": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/00/fe/20/00fe2010-393f-5285-c338-2317fc5640b7/888193785023_LmMXv9r-copy-98e9598f.png",
+      "tone": "#1c3f7c"
+    }
+  },
+  {
+    "id": "ojakwu",
+    "title": "OJAKWU",
+    "artists": [
+      "DaveTheOracle",
+      "DaniTheeGreatt"
+    ],
+    "type": "Single",
+    "date": "2026-09-13",
+    "line": "℗ 2026 20s World Collective",
+    "label": true,
+    "note": "A tribute to his father, recorded with his twin brother, DaniTheeGreatt.",
+    "producers": "Mobolab0",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/6810868413",
+      "spotify": "https://open.spotify.com/album/575QCzEzsfH7yUhLbqREZD"
+    },
+    "tracks": [
+      {
+        "id": 6810868654,
+        "title": "OJAKWU",
+        "artists": [
+          "DaveTheOracle",
+          "DaniTheeGreatt"
+        ],
+        "feat": [],
+        "ms": 144098,
+        "explicit": false,
+        "bpm": 124,
+        "loud": 0.317,
+        "air": 0.094,
+        "low": 0.768,
+        "shape": "333223564544546454544454689999899999889998899989"
+      }
+    ],
+    "spotify": "0a1bHh1f0tVW6BVChKIW8k"
+  },
+  {
+    "id": "enough-easy",
+    "title": "ENOUGH / EASY",
+    "artists": [
+      "DaveTheOracle",
+      "Wana Sn"
+    ],
+    "type": "Single",
+    "date": "2026-09-04",
+    "line": "℗ 2026 DaveTheOracle",
+    "label": false,
+    "note": "",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/6803568463",
+      "spotify": "https://open.spotify.com/album/3rYehTyObSNDu920aQccCq"
+    },
+    "tracks": [
+      {
+        "id": 6803568464,
+        "title": "ENOUGH (ALOT)",
+        "artists": [
+          "DaveTheOracle",
+          "Wana Sn"
+        ],
+        "feat": [],
+        "ms": 134737,
+        "explicit": true,
+        "bpm": 114,
+        "loud": 0.217,
+        "air": 0.204,
+        "low": 0.604,
+        "shape": "434543434544444364445446445788868758877978886889"
+      },
+      {
+        "id": 6803568465,
+        "title": "EASY",
+        "artists": [
+          "DaveTheOracle",
+          "Wana Sn"
+        ],
+        "feat": [],
+        "ms": 152079,
+        "explicit": false,
+        "bpm": 101,
+        "loud": 0.285,
+        "air": 0.134,
+        "low": 0.632,
+        "shape": "444425454545345867795888698889967986789697879875"
+      }
+    ],
+    "spotify": "6n16EK96q2j55ME6l8pt5w"
+  },
+  {
+    "id": "mmtw-ii-remix",
+    "title": "MMTW II (Remix)",
+    "artists": [
+      "DaniTheeGreatt",
+      "DaveTheOracle"
+    ],
+    "type": "Feature",
+    "date": "2026-07-13",
+    "line": "℗ 2026 DaniTheeGreatt",
+    "label": false,
+    "note": "",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/6782368673",
+      "spotify": "https://open.spotify.com/album/5QliJTMpO6jpGB5FcycjYv"
+    },
+    "tracks": [
+      {
+        "id": 6782368885,
+        "title": "MMTW II (Remix)",
+        "artists": [
+          "DaniTheeGreatt"
+        ],
+        "feat": [
+          "DaveTheOracle"
+        ],
+        "ms": 155188,
+        "explicit": true,
+        "bpm": 132,
+        "loud": 0.202,
+        "air": 0.161,
+        "low": 0.45,
+        "shape": "467665677467577777677867967756886676776667754565"
+      }
+    ],
+    "spotify": "1NcQnMNElydEihxQTetVBh"
+  },
+  {
+    "id": "glacier-girl-faaji",
+    "title": "GLACIER GIRL / FAAJI",
+    "artists": [
+      "scottyolorin",
+      "DaveTheOracle",
+      "Kobilou"
+    ],
+    "type": "Single",
+    "date": "2026-06-26",
+    "line": "℗ 2026 scottyolorin / 20s World Collective",
+    "label": true,
+    "note": "The two-song release with scottyolorin. Kobilou joins on GLACIER GIRL.",
+    "producers": "Kuspid",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/6783194457",
+      "spotify": "https://open.spotify.com/album/7aV7yb4bhdcAzeBDo0bC5w"
+    },
+    "tracks": [
+      {
+        "id": 6783194458,
+        "title": "GLACIER GIRL",
+        "artists": [
+          "scottyolorin",
+          "DaveTheOracle",
+          "Kobilou"
+        ],
+        "feat": [],
+        "ms": 137143,
+        "explicit": false,
+        "bpm": 126,
+        "loud": 0.321,
+        "air": 0.083,
+        "low": 0.849,
+        "shape": "877777877788876787865758875887777887776986976957"
+      },
+      {
+        "id": 6783194459,
+        "title": "FAAJI",
+        "artists": [
+          "scottyolorin",
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 120005,
+        "explicit": true,
+        "bpm": 128,
+        "loud": 0.186,
+        "air": 0.088,
+        "low": 0.802,
+        "shape": "111111111111111122222221777677996778777677996778"
+      }
+    ],
+    "art": {
+      "src": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/aa/82/59/aa8259cf-094a-02e4-bb45-fe6c49b1b245/881392141997-copy-19d8f4ed.png",
+      "tone": "#2a2350"
+    }
+  },
+  {
+    "id": "4-44-freestyle",
+    "title": "4:44 FREESTYLE",
+    "artists": [
+      "DaveTheOracle",
+      "Zen Univrse",
+      "scottyolorin",
+      "Monochrome"
+    ],
+    "type": "Single",
+    "date": "2026-06-19",
+    "line": "℗ 2026 DaveTheOracle",
+    "label": false,
+    "note": "Four artists, one beat: DaveTheOracle, Zen Univrse, scottyolorin and Monochrome.",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/6781853398",
+      "spotify": "https://open.spotify.com/album/02jaut3y5BrCHPmG4zzNhS"
+    },
+    "tracks": [
+      {
+        "id": 6781853399,
+        "title": "4:44 FREESTYLE",
+        "artists": [
+          "DaveTheOracle",
+          "Zen Univrse",
+          "scottyolorin",
+          "Monochrome"
+        ],
+        "feat": [],
+        "ms": 160055,
+        "explicit": true,
+        "bpm": 114,
+        "loud": 0.338,
+        "air": 0.103,
+        "low": 0.785,
+        "shape": "686687768668687777876777877787798778778787877876"
+      }
+    ],
+    "spotify": "4TCa36F6lagW9mYzxugxfO"
+  },
+  {
+    "id": "swaga-vol-1",
+    "title": "SWAGA VOL 1",
+    "artists": [
+      "DaveTheOracle"
+    ],
+    "type": "Single",
+    "date": "2026-06-12",
+    "line": "℗ 2026 DaveTheOracle",
+    "label": false,
+    "note": "Three songs released in June 2026. BIRL and GBUZAA RIDDIM are solo; Zen Univrse features on NEED IT.",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/6778601966",
+      "spotify": "https://open.spotify.com/album/4OidX2snngC4E7StesNMGD"
+    },
+    "tracks": [
+      {
+        "id": 6778601967,
+        "title": "GBUZAA RIDDIM",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 93257,
+        "explicit": true,
+        "bpm": 124,
+        "loud": 0.176,
+        "air": 0.132,
+        "low": 0.689,
+        "shape": "111111111111211222311311564499885598885488886478"
+      },
+      {
+        "id": 6778601968,
+        "title": "NEED IT",
+        "artists": [
+          "DaveTheOracle",
+          "Zen Univrse"
+        ],
+        "feat": [],
+        "ms": 112562,
+        "explicit": false,
+        "bpm": 128,
+        "loud": 0.086,
+        "air": 0.104,
+        "low": 0.712,
+        "shape": "211011322101211112321112211548893379332548983369"
+      },
+      {
+        "id": 6778601969,
+        "title": "BIRL",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 152000,
+        "explicit": false,
+        "bpm": 120,
+        "loud": 0.485,
+        "air": 0.064,
+        "low": 0.891,
+        "shape": "675565697788778487567778885755748867888775774776"
+      }
+    ],
+    "spotify": "3Xma2ujrNUSP9nduja8mwq"
+  },
+  {
+    "id": "faaji",
+    "title": "FAAJI",
+    "artists": [
+      "scottyolorin",
+      "DaveTheOracle"
+    ],
+    "type": "Single",
+    "date": "2026-05-29",
+    "line": "℗ 2026 scottyolorin",
+    "label": false,
+    "note": "The first release with scottyolorin, on a beat by Kuspid and Nazz. It has since passed four million plays on Spotify.",
+    "producers": "Kuspid, Nazz",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/6773782653",
+      "spotify": "https://open.spotify.com/album/68H881lnSuKkaNbB1WinPo"
+    },
+    "tracks": [
+      {
+        "id": 6773782654,
+        "title": "FAAJI",
+        "artists": [
+          "scottyolorin",
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 120005,
+        "explicit": true,
+        "bpm": 128,
+        "loud": 0.186,
+        "air": 0.088,
+        "low": 0.802,
+        "shape": "111111111111111122222221777677996778777677996778"
+      }
+    ],
+    "spotify": "1iHO0TuhXAXpuR2Ed4mkTM"
+  },
+  {
+    "id": "i-dont-mind",
+    "title": "I DON’T MiND",
+    "artists": [
+      "DaveTheOracle",
+      "Suono Sai"
+    ],
+    "type": "Single",
+    "date": "2026-03-27",
+    "line": "℗ 2026 DaveTheOracle",
+    "label": false,
+    "note": "The return to releasing in 2026, with Suono Sai.",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/1886797748",
+      "spotify": "https://open.spotify.com/album/3yzlosLPw3oNScTs6SIDuP"
+    },
+    "tracks": [
+      {
+        "id": 1886797749,
+        "title": "I DON’t MiND",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [
+          "Suono Sai"
+        ],
+        "ms": 111784,
+        "explicit": true,
+        "bpm": 123,
+        "loud": 0.285,
+        "air": 0.07,
+        "low": 0.822,
+        "shape": "877876677875642865776966765877767887767787677687"
+      }
+    ],
+    "art": {
+      "src": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/41/74/4a/41744acb-66b4-2e50-c5da-14cfafce0069/822299503006-copy-2bb1b089.png",
+      "tone": "#57503a"
+    }
+  },
+  {
+    "id": "veni-vidi-vici",
+    "title": "Veni Vidi Vici",
+    "artists": [
+      "DaveTheOracle"
+    ],
+    "type": "Single",
+    "date": "2025-12-05",
+    "line": "℗ 2025 Zi Entertainment, under exclusive licence from DaveTheOracle",
+    "label": false,
+    "note": "Two songs released in December 2025.",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/1857483135"
+    },
+    "tracks": [
+      {
+        "id": 1857483136,
+        "title": "Yes(Crazy)",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 132000,
+        "explicit": true,
+        "bpm": 120,
+        "loud": 0.171,
+        "air": 0.079,
+        "low": 0.769,
+        "shape": "762874457767665478656455765559632223232233232322"
+      },
+      {
+        "id": 1857483137,
+        "title": "Money Talk",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 143125,
+        "explicit": true,
+        "bpm": 104,
+        "loud": 0.198,
+        "air": 0.211,
+        "low": 0.372,
+        "shape": "966678466648455863687335626655453455245446536575"
+      }
+    ],
+    "art": {
+      "src": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b9/a0/c9/b9a0c997-c02e-2c80-c399-8d075364e549/0.jpg",
+      "tone": "#320f13"
+    }
+  },
+  {
+    "id": "block-19",
+    "title": "BLOCK 19",
+    "artists": [
+      "DaveTheOracle"
+    ],
+    "type": "EP",
+    "date": "2024-06-20",
+    "line": "℗ 2024 TGH Music",
+    "label": false,
+    "note": "Six songs released in June 2024, opening with Dave’s Prayer. DaniTheeGreatt appears on Activate.",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/1748681346",
+      "spotify": "https://open.spotify.com/album/3B4JP9OEPP2NBO7gKPlTAk"
+    },
+    "tracks": [
+      {
+        "id": 1748681347,
+        "title": "Dave's Prayer",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 193171,
+        "explicit": true,
+        "bpm": 82,
+        "loud": 0.234,
+        "air": 0.139,
+        "low": 0.6,
+        "shape": "697867867558876877737796887768888797775668687986"
+      },
+      {
+        "id": 1748681348,
+        "title": "Mandela",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 154783,
+        "explicit": true,
+        "bpm": 138,
+        "loud": 0.24,
+        "air": 0.153,
+        "low": 0.565,
+        "shape": "437887557975579675545975689766769658557565787568"
+      },
+      {
+        "id": 1748681349,
+        "title": "Activate",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [
+          "DaniTheeGreatt"
+        ],
+        "ms": 164308,
+        "explicit": true,
+        "bpm": 130,
+        "loud": 0.247,
+        "air": 0.113,
+        "low": 0.681,
+        "shape": "544423535544534444436378766786676887687877767957"
+      },
+      {
+        "id": 1748681351,
+        "title": "Lester's House",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 168980,
+        "explicit": false,
+        "bpm": 98,
+        "loud": 0.274,
+        "air": 0.123,
+        "low": 0.68,
+        "shape": "757879577857896666676867665888885778768647777732"
+      },
+      {
+        "id": 1748681352,
+        "title": "To Love A Dreamer",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 136800,
+        "explicit": true,
+        "bpm": 100,
+        "loud": 0.204,
+        "air": 0.11,
+        "low": 0.517,
+        "shape": "869977886875444345454444454445455336554543944665"
+      },
+      {
+        "id": 1748681353,
+        "title": "LYLYW",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 173333,
+        "explicit": false,
+        "bpm": 120,
+        "loud": 0.253,
+        "air": 0.131,
+        "low": 0.63,
+        "shape": "679787635684666455465576367755575465745796698657"
+      }
+    ],
+    "spotify": "2Z6pKTaYW65AH2mvoCm9rF"
+  },
+  {
+    "id": "all-day",
+    "title": "All Day",
+    "artists": [
+      "Bulan",
+      "DaveTheOracle"
+    ],
+    "type": "Feature",
+    "date": "2024-02-28",
+    "line": "℗ 2024 Bulan Africa",
+    "label": false,
+    "note": "",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/1731544547"
+    },
+    "tracks": [
+      {
+        "id": 1731544548,
+        "title": "All Day",
+        "artists": [
+          "Bulan"
+        ],
+        "feat": [
+          "DaveTheOracle"
+        ],
+        "ms": 174783,
+        "explicit": true,
+        "bpm": 92,
+        "loud": 0.294,
+        "air": 0.136,
+        "low": 0.659,
+        "shape": "566957676558756654578687745686776767564555455534"
+      }
+    ],
+    "art": {
+      "src": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/02/ac/fb/02acfbe2-1664-37a8-09bf-d2ce51d7dbff/artwork.jpg",
+      "tone": "#0f4744"
+    }
+  },
+  {
+    "id": "love-is-war",
+    "title": "Love Is War",
+    "artists": [
+      "DaveTheOracle"
+    ],
+    "type": "EP",
+    "date": "2022-02-18",
+    "line": "℗ 2022 Mavericks Indie Music",
+    "label": false,
+    "note": "The first EP: four songs, released in 2022.",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/1608426984",
+      "spotify": "https://open.spotify.com/album/7FILJNfFo4kI0v7ix4JcD7"
+    },
+    "tracks": [
+      {
+        "id": 1608426986,
+        "title": "Rockstar",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 78000,
+        "explicit": true,
+        "bpm": 114,
+        "loud": 0.102,
+        "air": 0.164,
+        "low": 0.511,
+        "shape": "333252135423434344643566455754556464944767489944"
+      },
+      {
+        "id": 1608426988,
+        "title": "Lose My Feelings",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 153598,
+        "explicit": false,
+        "bpm": 118,
+        "loud": 0.2,
+        "air": 0.127,
+        "low": 0.601,
+        "shape": "333233344444344443433435446443456369644876497643"
+      },
+      {
+        "id": 1608426989,
+        "title": "Strapped",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 160799,
+        "explicit": true,
+        "bpm": 144,
+        "loud": 0.178,
+        "air": 0.109,
+        "low": 0.685,
+        "shape": "533565344544333564345743465446754222275279682858"
+      },
+      {
+        "id": 1608426990,
+        "title": "Revolution",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 151201,
+        "explicit": true,
+        "bpm": 87,
+        "loud": 0.088,
+        "air": 0.223,
+        "low": 0.333,
+        "shape": "567686758687776987645984438887578987684544445864"
+      }
+    ],
+    "spotify": "2D70bo6GB3Y0JklNbD2LMj"
+  },
+  {
+    "id": "no-drill",
+    "title": "No Drill",
+    "artists": [
+      "DaveTheOracle"
+    ],
+    "type": "Single",
+    "date": "2021-04-02",
+    "line": "℗ 2021 DTO, distributed exclusively by Jungle Entertainment Ventures",
+    "label": false,
+    "note": "The debut single, released on 2 April 2021.",
+    "producers": "",
+    "links": {
+      "apple": "https://music.apple.com/ng/album/1561152744",
+      "spotify": "https://open.spotify.com/album/3HhcUpljSdWBzLAnxfV2iq"
+    },
+    "tracks": [
+      {
+        "id": 1561152746,
+        "title": "No Drill",
+        "artists": [
+          "DaveTheOracle"
+        ],
+        "feat": [],
+        "ms": 191687,
+        "explicit": true,
+        "bpm": 98,
+        "loud": 0.231,
+        "air": 0.143,
+        "low": 0.513,
+        "shape": "887766776777679775786776687547955887687657754664"
+      }
+    ],
+    "spotify": "0yun3QF1Qtjxie5J3HPAQR"
+  }
+]

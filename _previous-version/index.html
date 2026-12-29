@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DaveTheOracle | Rapper and singer, Lagos</title>
+<meta name="description" content="One night with DaveTheOracle. Climb out of the window, find all 49 of his songs in the block across the road, knock on the gate, and be home by morning.">
+<meta name="theme-color" content="#1d1360">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DaveTheOracle">
+<meta property="og:description" content="One night in Lagos, from ten in the evening to six in the morning. Every window is a song.">
+<meta property="og:image" content="%SITE%/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name Dave The Oracle painted across half-open louvre glass, with a lit block of flats behind it">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/src/fonts/danfo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://itunes.apple.com">
+<!--jsonld-->
+</head>
+<body>
+<a class="skip" href="#songs">Skip to the list of songs</a>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <button class="clock" id="clock" aria-haspopup="dialog" aria-label="Open the menu"><span class="clock-slats" aria-hidden="true"><i></i><i></i><i></i></span><time id="time">10:00 pm</time></button>
+  <button class="sound" id="sound" aria-pressed="false"><span class="off">Night sounds off</span><span class="on">Night sounds on</span></button>
+</header>
+
+<main>
+  <section class="window" id="window" data-chapter="window">
+    <div class="pin" data-through>
+      <h1><span>Dave the</span> <span>Oracle</span></h1>
+      <div class="window-foot">
+        <p>Rapper and singer, Lagos.</p>
+        <div class="acts">
+          <a class="slat-btn" href="#block" data-go="block">Climb out of the window</a>
+          <button class="slat-btn ink" data-play="latest">Play %LATEST%, his new single</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="block" data-chapter="block" aria-label="Block 19, every song as a window">
+    <div class="pin" data-through>
+      <div class="floor" id="floor" aria-live="off"></div>
+      <p class="nepa" id="nepa" aria-hidden="true">Up NEPA!</p>
+      <p class="tag" id="tag" hidden></p>
+    </div>
+  </section>
+
+  <section class="party flood" id="party" data-chapter="party">
+    <div class="party-story">
+      <h2>Before he had a song, he had a beat.</h2>
+      <div class="cols">
+        <p>Around 2019, Dave and two friends started sneaking out to parties. They would hand the DJ an instrumental and ask for one turn on the mic. Sometimes they had to argue for it. Then he’d freestyle, and they’d creep home at five or six in the morning.</p>
+        <p>They called themselves 20s. It grew into 20s World Collective, and it was never only for musicians. If you’re chasing something, medicine or law or anything else, you’re in.</p>
+      </div>
+      <blockquote><p>“Keep that wild dream alive. Never stop creating.”</p><footer>The 20s motto, as Dave told it to THE ROOM</footer></blockquote>
+    </div>
+    <div class="guest">
+      <h2 class="small">On the guest list</h2>
+      <p class="hint">Everyone he shares a record with. The bigger the name, the more songs together.</p>
+      <ul id="guests"></ul>
+    </div>
+    <div class="prints" id="prints" hidden></div>
+    <div class="fence">
+      <p class="nobill" aria-hidden="true">Post no bill</p>
+      <ul id="press"></ul>
+    </div>
+  </section>
+
+  <section class="gate" id="gate" data-chapter="gate">
+    <div class="room" id="answer" aria-live="polite"></div>
+    <button class="leaves" id="knock" aria-label="Knock on the gate. Tap a rhythm, at least three knocks, and wait for an answer.">
+      <span class="leaf l"></span><span class="leaf r"></span>
+    </button>
+    <div class="knock-help"><p id="knock-say">Tap a rhythm on the gate, then wait. It answers with the song closest to your tempo.</p><div class="tape" id="tape" aria-hidden="true"></div></div>
+  </section>
+
+  <section class="four" id="four" data-chapter="four">
+    <div class="four-head">
+      <h2 class="digits" id="digits" aria-label="4:44">4:44</h2>
+      <p>The clock stops here, for 4:44 FREESTYLE: Dave, Zen Univrse, scottyolorin and Monochrome on one beat.</p>
+    </div>
+    <ul class="wall" id="wall"></ul>
+  </section>
+
+  <section class="mirror" id="mirror" data-chapter="mirror">
+    <div class="pin" id="mirror-pin">
+      <div class="side a">
+        <h2>Me</h2>
+        <div class="near"><h3>The rapper</h3><p>Rap came first. He’d study how XXXTENTACION and Kodak Black rode a beat, because to him every beat already has a mood, and the job is to hear it.</p></div>
+        <p class="far">Out all night, home by five.</p>
+      </div>
+      <div class="side b">
+        <h2>Me</h2>
+        <p class="far">On the drums in church.</p>
+        <div class="near"><h3>The singer</h3><p>A church drummer at 12. At 14 he was singing a cappella with his brothers, well enough that people treated them differently. Growing up, he listened to Michael Jackson, Wizkid and Burna Boy.</p></div>
+      </div>
+    </div>
+    <div class="twin">
+      <h2>There really are two of them.</h2>
+      <div class="cols">
+        <p>DaniTheeGreatt is Dave’s twin brother. In 2024 Dave argued to get him onto BLOCK 19. They now have seven records together, and one of them, OJAKWU, is for their father.</p>
+        <p>As for the name, he says an oracle is about intuition, perspective and having something worth saying. When people talk, he goes back to the start. “At the end of the day, I know why I started,” he told The Upper.</p>
+      </div>
+      <ul id="twins" class="chips"></ul>
+    </div>
+  </section>
+
+  <section class="dawn" id="dawn" data-chapter="dawn">
+    <div class="kit-wrap">
+      <div class="kit-text"><h2>Six in the morning. Somebody has to play drums.</h2><p>It used to be him. <span class="keys">Tap the kit, or use the keys D F G J K.</span></p></div>
+      <div class="kit" id="kit" role="group" aria-label="Drum kit"></div>
+    </div>
+    <div class="prayer">
+      <p class="prayer-date">Out since %LATEST_DATE%</p>
+      <h2>%LATEST%</h2>
+      <p>BLOCK 19 opened with Dave’s Prayer in 2024. He closes 2026 with another, looking back at street years he doesn’t want to return to and asking for prayer for the people still in them.</p>
+      <div class="acts"><button class="slat-btn ink" data-play="latest">Play %LATEST%</button><button class="slat-btn" data-video="evEs6nqpzb8">Watch the visualiser</button></div>
+    </div>
+    <details class="songs" id="songs"><summary>Every song, as a list</summary><!--catalogue--></details>
+    <footer class="shut" id="shut">
+      <div class="shut-foot">
+        <nav aria-label="Dave elsewhere">
+          <a href="https://open.spotify.com/artist/5KbCVC6DvprtEp30AA093z">Spotify</a><a href="https://music.apple.com/ng/artist/davetheoracle/1561152745">Apple Music</a><a href="https://www.youtube.com/@davetheoracle">YouTube</a><a href="https://audiomack.com/davetheoracle">Audiomack</a><a href="https://www.instagram.com/swagbackdto">Instagram</a><a href="https://www.tiktok.com/@davetheoracle">TikTok</a><a href="https://x.com/Swagbackdto">X</a>
+        </nav>
+        <p>Previews by Apple Music. Lettering is Danfo by Afrotype, Lagos.</p>
+        <button class="slat-btn ink" data-go="window">Go again tomorrow night</button>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<aside class="radio" id="radio" aria-label="Now playing" hidden></aside>
+<dialog class="song" id="song" aria-label="Song"></dialog>
+<dialog class="menu" id="menu" aria-label="Menu"></dialog>
+<noscript><style>.pin,.gate,.radio{display:none!important}</style></noscript>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

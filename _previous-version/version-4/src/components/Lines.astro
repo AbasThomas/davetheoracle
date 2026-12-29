@@ -1,0 +1,6 @@
+---
+/** A heading that arrives line by line. */
+interface Props { as?: 'h1' | 'h2' | 'h3' | 'p'; class?: string; id?: string }
+const { as: Tag = 'h2', class: c, id } = Astro.props;
+---
+<Tag class:list={['lines', c]} id={id} data-split><slot /></Tag>

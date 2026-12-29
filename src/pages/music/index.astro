@@ -1,0 +1,22 @@
+---
+import OfficialCover from '../../components/OfficialCover.astro'; import Open from '../../components/Open.astro'; import Base from '../../layouts/Base.astro'; import Sleeve from '../../components/Sleeve.astro'; import Head from '../../components/Head.astro'; import PlayButton from '../../components/PlayButton.astro'; import ListeningRoom from '../../components/ListeningRoom.astro';
+import { appearances, date, hasArt, list, releases } from '../../lib/site';
+const R = await releases(), A = await appearances(), kinds = (['Album', 'EP', 'Single', 'Feature'] as const).filter((k) => R.some((r) => r.type === k)), plural = { Album: 'Albums', EP: 'EPs', Single: 'Singles', Feature: 'Features' };
+---
+<Base title="Music" page="music" description={`The full DaveTheOracle discography: ${R.length} releases since 2021, with previews, credits and streaming links.`}>
+  <Open title="Music" line={`${R.length} releases since 2021, solo and with friends.`} who="mirror" theme="pale" place="studio" />
+  <ListeningRoom releases={R} />
+  <div class="bar-tools pad" data-theme="night"><div class="tools"><div class="seg" role="group" aria-label="Show" data-filter><button aria-pressed="true" data-k="all">All<sup>{R.length}</sup></button>{kinds.map((k) => <button aria-pressed="false" data-k={k}>{plural[k]}<sup>{R.filter((r) => r.type === k).length}</sup></button>)}</div>
+    <div class="seg" role="group" aria-label="Layout" data-layout><button aria-pressed="true" data-k="sleeves">Sleeves</button><button aria-pressed="false" data-k="list">List</button></div></div></div>
+  <section class="shelf pad" id="shelf" data-theme="night" data-view="sleeves">
+    {R.map((r) => <article class:list={['rel', !hasArt(r) && 'wide official-tile']} data-kind={r.type} data-flip-id={r.id}>
+      {hasArt(r) ? <a href={`/music/${r.id}`} data-morph data-cursor="Open" class="rel-art" tabindex="-1" aria-hidden="true"><Sleeve release={r} sizes="(min-width: 900px) 25vw, 50vw" /></a> : <OfficialCover release={r} />}
+      <div class="rel-text"><h2><a href={`/music/${r.id}`}>{r.title}</a></h2><p>{list(r.artists)}</p><p class="soft">{r.type}<span class="rel-date">, {date(r.date, 'short')}</span>. <a class="link" href={r.links.apple} target="_blank" rel="noopener" aria-label={`${r.title} on Apple Music`}>Apple Music</a></p></div>
+      <PlayButton release={r} bare />
+    </article>)}
+  </section>
+  <section class="also pad" data-theme="pale">
+    <div class="head"><Head size="h2">Also appears on</Head></div>
+    <ul class="plain">{A.map((a) => <li><a href={a.url} target="_blank" rel="noopener"><b>{a.title}</b><span>{list(a.artists)}</span><span>{a.on}</span><time datetime={a.date}>{date(a.date, 'short')}</time></a></li>)}</ul>
+  </section>
+</Base>

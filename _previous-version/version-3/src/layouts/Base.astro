@@ -1,0 +1,57 @@
+---
+import '../styles/main.css';
+import { ClientRouter } from 'astro:transitions';
+import { getImage } from 'astro:assets';
+import { DESCRIPTOR, NAME, follow, listen, nav, portrait, scenery } from '../lib/site';
+interface Props { title?: string; description?: string; tone?: 'dark' | 'light'; page: string; schema?: Record<string, unknown> }
+const { title, description = 'DaveTheOracle is a rapper and singer from Lagos, Nigeria, and the founder of 20s World Collective. Music, shows, press and bookings.', tone = 'dark', page, schema } = Astro.props;
+const full = title ? `${title} | ${NAME}` : `${NAME} | Rapper and singer, Lagos`, here = Astro.url.pathname.replace(/\/$/, '') || '/', canonical = new URL(Astro.url.pathname, Astro.site), share = new URL('/share.jpg', Astro.site);
+const pic = async (src: ImageMetadata, width = 2048) => (await getImage({ src, width: Math.min(width, src.width), format: 'webp', quality: 82 })).src, face = portrait('hero') ?? portrait('about');
+const cast = await Promise.all(scenery().map(async (s) => ({ id: s.id, src: await pic(s.image), depth: await pic(s.depth, 768), focal: s.focal, fx: s.fx, tint: s.tint, lamps: s.lamps })));
+if (face) cast.push({ id: 'portrait', src: await pic(face), depth: undefined as never, focal: [0.641, 0.55], fx: 'beam', tint: 'none', lamps: [[0.3, 1, 1.1, 0], [0.95, 0.9, 0.7, 0]] });
+const ld = schema ?? { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 'DaveTheOracle', alternateName: ['Dave The Oracle', 'DTO'], url: Astro.site?.href, genre: ['Hip-Hop/Rap', 'Afropop'], foundingLocation: { '@type': 'City', name: 'Lagos' }, sameAs: [...listen, ...follow].map(([, u]) => u) };
+---
+<!doctype html>
+<html lang="en" data-tone={tone} transition:animate="none">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{full}</title><meta name="description" content={description} /><link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" /><meta property="og:title" content={full} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={share} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0e0f10" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="sitemap" href="/sitemap-index.xml" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
+  <script is:inline>document.documentElement.classList.add('js'); document.addEventListener('astro:before-swap', (e) => e.newDocument.documentElement.classList.add('js'));</script>
+  <ClientRouter />
+</head>
+<body data-page={page}>
+  <canvas class="camera" id="camera" aria-hidden="true" transition:persist="camera"></canvas><script type="application/json" id="cast" is:inline set:html={JSON.stringify(cast)} />
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top" id="top">
+    <a class="mark" href="/" aria-label="Dave The Oracle, home">DAVE THE ORACLE</a>
+    <nav class="nav" aria-label="Main"><ul>{nav.map(([n, u]) => <li><a href={u} aria-current={here.startsWith(u) ? 'page' : undefined}>{n}</a></li>)}</ul><i class="nav-line" aria-hidden="true"></i></nav>
+    <button class="snd" data-sound aria-pressed="false" aria-label="Score and sound design"><i class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span aria-hidden="true">Sound</span></button>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"><span>Menu</span><span aria-hidden="true">Close</span></button>
+  </header>
+  <div class="menu" id="menu" inert><ul>{[['Home', '/'], ...nav].map(([n, u]) => <li><a href={u} aria-current={here === u ? 'page' : undefined}><span>{n}</span></a></li>)}</ul><p>{follow.map(([n, u]) => <a href={u} target="_blank" rel="noopener">{n}</a>)}</p></div>
+  <main id="main"><slot /></main>
+  <footer class="foot solid" data-theme="dark">
+    <div class="foot-grid">
+      <p class="foot-line">{DESCRIPTOR}<br />Founder, 20s World Collective.</p>
+      <div><h2>Listen</h2><ul>{listen.map(([n, u]) => <li><a class="link" href={u} target="_blank" rel="noopener">{n}</a></li>)}</ul></div>
+      <div><h2>Follow</h2><ul>{follow.map(([n, u]) => <li><a class="link" href={u} target="_blank" rel="noopener">{n}</a></li>)}</ul></div>
+      <div><h2>Work with Dave</h2><ul><li><a class="link" href="/contact?for=shows">Show bookings</a></li><li><a class="link" href="/contact?for=press">Press</a></li><li><a class="link" href="/press">Press kit</a></li></ul></div>
+    </div>
+    <p class="foot-mark" aria-hidden="true" data-fit>DAVE THE ORACLE</p>
+    <p class="foot-legal"><span>© {new Date().getFullYear()} DaveTheOracle</span><span>Previews provided by Apple Music</span></p>
+  </footer>
+  <aside class="player" id="player" aria-label="Player" transition:persist="player" hidden>
+    <button class="play" data-toggle aria-label="Pause"><i class="pp" aria-hidden="true"></i></button>
+    <a class="player-title" href="/music"><b></b><span></span></a>
+    <div class="wave" role="slider" tabindex="0" aria-label="Position in the preview" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+    <a class="link player-full" target="_blank" rel="noopener" href="https://music.apple.com">Full song</a><button class="player-x" data-close>Close</button>
+  </aside>
+  <dialog class="theatre" id="theatre" aria-label="Video"><div class="theatre-in"><div class="theatre-screen"></div><p><b></b><button data-shut>Close</button></p></div></dialog>
+  <div class="bars" id="bars" aria-hidden="true" transition:persist="bars"><i></i><i></i></div>
+  <div class="chip" id="chip" aria-hidden="true" transition:persist="chip"><span></span></div>
+  <script>import '../scripts/app';</script>
+</body>
+</html>
