@@ -1,16 +1,29 @@
 ---
 import { Image, getImage } from 'astro:assets';
-import Base from '../layouts/Base.astro'; import Sleeve from '../components/Sleeve.astro'; import PlayButton from '../components/PlayButton.astro'; import Head from '../components/Head.astro'; import Patch from '../components/Patch.astro';
+import Base from '../layouts/Base.astro'; import Sleeve from '../components/Sleeve.astro'; import PlayButton from '../components/PlayButton.astro'; import Head from '../components/Head.astro'; import Patch from '../components/Patch.astro'; import OfficialCover from '../components/OfficialCover.astro';
 import label from '../data/label.json';
-import { DESCRIPTOR, contacts, date, hasArt, list, releases, shows, videos } from '../lib/site';
-import { booth, boothTone, mirror, mirrorCut, pray, prayCut, roof, roofChain, roofCut, roofPlate } from '../lib/dave';
+import { DESCRIPTOR, contacts, date, hasArt, list, poster, releases, shows, videos } from '../lib/site';
+import { booth, boothTone, mirror, mirrorCut, patch, pray, prayCut, roof, roofChain, roofCut, roofPlate } from '../lib/dave';
 const R = await releases(), V = await videos(), S = await shows(), C = await contacts(), latest = R.find((r) => r.type !== 'Feature')!;
 const year = latest.date.slice(0, 4), count = R.filter((r) => r.date.startsWith(year) && r.type !== 'Feature').length, next = S.upcoming[0], last = S.past.find((s) => s.kind === 'stage'), shown = R.filter(hasArt);
 const films = ['nL2ZHJln1JY', 'evEs6nqpzb8', 'V4JEKI2PKsA', 'AWDX61GuM2w', 'FbBV3Cp48Gs'].map((id) => V.find((v) => v.id === id)!).filter(Boolean);
+// from October the next year's diary is the one on offer
+const today = new Date(), season = today.getFullYear() + (today.getMonth() > 8 ? 1 : 0), months = Array.from({ length: 12 }, (_, m) => new Date(Date.UTC(season, m, 1))).filter((d) => d.getTime() > Date.UTC(today.getFullYear(), today.getMonth() - 1, 1)).map((d) => ({ id: d.toISOString().slice(0, 7), short: d.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' }).slice(0, 3), full: d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) }));
+const stills = films.map((f, i) => { const own = poster(f.id), c = ([[roof, '50% 40%', 1], [pray, '34% 26%', 1], [booth, '26% 38%', 1.1], [mirror, '50% 40%', 1], [roof, '50% 78%', 1.35]] as const)[i % 5]; return own ? { src: own, at: '50% 50%', zoom: 1 } : { src: c[0], at: c[1], zoom: c[2] }; });
 const uniq = (a: string[]) => [...new Set(a.map((x) => x.trim()).filter(Boolean))], collaborators = uniq(R.flatMap((r) => [...r.artists, ...r.tracks.flatMap((t) => [...t.artists, ...t.feat])])).filter((n) => n !== 'DaveTheOracle'), producers = uniq(R.flatMap((r) => r.producers.split(','))), directors = uniq(V.filter((v) => v.credit.startsWith('Directed by')).map((v) => v.credit.replace('Directed by ', '')));
-const credits: [string, string[]][] = [['Rapper, singer, writer', ['DaveTheOracle']], ['With', collaborators], ['Production', producers], ['Music videos directed by', directors], ['Label', [label.name]], ['Previews and album art', ['Courtesy of iTunes']]];
+// the closing credits: everyone named on a record, and the records they are on
+const on = (n: string) => R.filter((r) => [...r.artists, ...r.tracks.flatMap((t) => [...t.artists, ...t.feat])].includes(n)), made = (n: string) => R.filter((r) => r.producers.split(',').some((x) => x.trim() === n)), shot = (n: string) => V.filter((v) => v.credit === `Directed by ${n}`);
+type Credit = { name: string; links: [string, string][]; cards: string[]; what: string };
+const deal = (r: typeof R) => { const a = r.filter(hasArt); return (a.length ? a : r).slice(0, 4).map((x) => x.id); }, links = (r: typeof R): [string, string][] => r.map((x) => [x.title, `/music/${x.id}`]), many = (n: number, w: string) => `${n} ${w}${n > 1 ? 's' : ''}`;
+const credits: [string, Credit[]][] = ([
+  ['Rapper, singer, writer', [{ name: 'DaveTheOracle', links: [[`All ${R.length} releases`, '/music'], ['His story', '/about']], cards: ['him'], what: many(R.length, 'release') }]],
+  ['With', collaborators.map((name) => ({ name, r: on(name) })).sort((a, b) => b.r.length - a.r.length).map(({ name, r }) => ({ name, links: links(r), cards: deal(r), what: many(r.length, 'release') }))],
+  ['Produced by', producers.map((name) => ({ name, r: made(name) })).map(({ name, r }) => ({ name, links: links(r), cards: deal(r), what: many(r.length, 'release') }))],
+  ['Music videos directed by', directors.map((name) => { const v = shot(name); return { name, links: v.map((x): [string, string] => [x.title, '/media']), cards: deal(R.filter((r) => v.some((x) => r.title === x.title))), what: many(v.length, 'film') }; })],
+  ['Released by', [{ name: label.name, links: [['Enter the label', '/label']], cards: ['patch'], what: 'Label' }]],
+] as [string, Credit[]][]).filter(([, p]) => p.length), people = credits.flatMap(([, p]) => p), dealt = [...new Set(people.flatMap((p) => p.cards))].map((id) => R.find((r) => r.id === id)).filter((r) => !!r);
 const cut = { widths: [600, 900, 1125], sizes: 'max(47vh, 27vw)', quality: 88 } as const;
-const session = ['prayer', 'faaji', 'glacier-girl-faaji', 'e-dey-my-head', 'ojakwu', 'online-talk'].map((id) => R.find((r) => r.id === id)!).filter(Boolean), stops = [['opening', 'Opening'], ['prayer', latest.title], ['booth', 'The booth'], ['story', 'Story'], ['records', 'Records'], ['films', 'Films'], ['label', '20s'], ['live', 'Live'], ['work', 'Work with Dave']];
+const session = ['prayer', 'faaji', 'glacier-girl-faaji', 'e-dey-my-head', 'ojakwu', 'online-talk'].map((id) => R.find((r) => r.id === id)!).filter(Boolean), stops = [['opening', 'Opening'], ['prayer', latest.title], ['booth', 'The booth'], ['story', 'Story'], ['records', 'Records'], ['films', 'Films'], ['label', '20s'], ['live', 'Live'], ['work', 'Work with Dave'], ['credits', 'Credits']];
 const keyMask = (await getImage({ src: roofCut, width: 900, format: 'webp' })).src, tone = (await getImage({ src: boothTone, format: 'webp', quality: 88 })).src;
 ---
 <Base page="home">
@@ -72,22 +85,32 @@ const keyMask = (await getImage({ src: roofCut, width: 900, format: 'webp' })).s
       <Head class="orbit-word">The records</Head>
       <div class="ring" data-ring>
         <div class="ring-him"><Image src={mirrorCut} alt="Dave The Oracle in a patterned scarf and a glove" widths={[480, 570]} sizes="60vh" quality={88} /></div>
-        <ul>{shown.map((r) => <li data-rec><a href={`/music/${r.id}`} data-morph aria-label={`${r.title}, ${list(r.artists)}`}><Sleeve release={r} sizes="260px" /></a></li>)}</ul>
+        <ul>{shown.map((r) => <li data-rec data-tone-to={r.art?.tone}><i class="ring-disc" aria-hidden="true"></i><a href={`/music/${r.id}`} data-morph aria-label={`${r.title}, ${list(r.artists)}`}><Sleeve release={r} sizes="(min-width: 1000px) 480px, 260px" /></a></li>)}</ul>
       </div>
       <div class="orbit-foot pad">
-        <div class="orbit-say" aria-live="polite">{shown.map((r, i) => <div class:list={[i === 0 && 'on']} data-recsay inert={i !== 0}><PlayButton release={r} bare /><p><b>{r.title}</b><span>{list(r.artists)}, {r.date.slice(0, 4)}. <a class="link" href={r.links.apple} target="_blank" rel="noopener">Apple Music</a></span></p></div>)}</div>
+        <div class="orbit-say" aria-live="polite">{shown.map((r, i) => <div class:list={[i === 0 && 'on']} data-recsay inert={i !== 0}><PlayButton release={r} bare /><p><b>{r.title}</b><span>{list(r.artists)}, {r.date.slice(0, 4)}. <a class="link" href={r.links.apple} target="_blank" rel="noopener">Apple Music</a></span></p><div class="orbit-acts"><PlayButton release={r} label="Play" /><a class="btn quiet" href={`/music/${r.id}`}>View release</a></div></div>)}</div>
+        <div class="orbit-keys" role="group" aria-label="Turn the records"><button data-turn="-1" aria-label="Previous record"><i aria-hidden="true"></i></button><p aria-hidden="true"><b data-orbit-n>1</b><span>{shown.length}</span></p><button data-turn="1" aria-label="Next record"><i aria-hidden="true"></i></button></div>
         <a class="btn" href="/music" data-magnet>All {R.length} releases</a>
       </div>
     </div>
   </section>
 
-  <section id="films" class="screening" data-theme="black" data-place="studio" data-screening={JSON.stringify(films.map((f) => ({ id: f.id, title: f.title, ratio: f.ratio })))}>
-    <div class="screen-track"><div class="screen" data-screen><Image src={roof} alt="" widths={[900]} sizes="100vw" /><p>{films[0].title}</p></div></div>
-    <div class="screen-foot pad">
-      <div class="screen-head"><Head>See him on film.</Head><div class="acts"><button class="btn" data-screen-sound data-magnet><span>Play with sound</span></button><a class="btn quiet" href="/media" data-magnet>All {V.length} films</a></div></div>
-      <ul class="reel" role="group" aria-label="Choose a film">{films.map((f, i) => <li><button data-film={i} aria-pressed={i === 0 ? 'true' : 'false'}><b>{f.title}</b><span>{f.kind}{f.credit && `. ${f.credit}`}</span></button></li>)}</ul>
+  <section id="films" class="screening pad" data-theme="black" data-place="studio" data-screening={JSON.stringify(films.map((f) => ({ id: f.id, title: f.title })))}>
+    <Head class="screen-title">See him on film.</Head>
+    <div class="screen" data-screen data-state="still">
+      <div class="screen-tube" inert></div>
+      <div class="screen-still">
+        {stills.map(({ src, at, zoom }, i) => <Image src={src} alt="" widths={[640, 1000, 1500]} sizes="(min-width: 900px) 66vw, 100vw" quality={82} class={i === 0 ? 'on' : undefined} data-still style={`object-position:${at};transform-origin:${at};--zoom:${zoom}`} />)}
+        <button data-screen-play aria-label="Play the film with sound"><i aria-hidden="true"></i></button>
+        <p><b data-screen-title>{films[0].title}</b><span role="status" data-screen-note></span><a class="link" data-screen-out href={`https://www.youtube.com/watch?v=${films[0].id}`} target="_blank" rel="noopener" hidden>Watch on YouTube</a></p>
+      </div>
+    </div>
+    <div class="screen-side">
+      <ul class="reel" role="group" aria-label="Choose a film">{films.map((f, i) => <li><button data-film={i} aria-pressed={i === 0 ? 'true' : 'false'}><i aria-hidden="true"><Image src={stills[i].src} alt="" widths={[240, 480]} sizes="(min-width: 900px) 130px, 45vw" quality={76} style={`object-position:${stills[i].at};transform-origin:${stills[i].at};--zoom:${stills[i].zoom}`} /></i><b>{f.title}</b><span>{f.kind}{f.credit && `. ${f.credit}`}</span></button></li>)}</ul>
+      <div class="acts"><button class="btn" data-screen-sound data-magnet><span>Play with sound</span></button><a class="btn quiet" href="/media" data-magnet>All {V.length} films</a></div>
     </div>
   </section>
+
 
   <section id="label" class="house pad" data-theme="black" data-place="dusk" data-house>
     <a class="house-patch" href="/label" tabindex="-1" aria-hidden="true" data-cursor="Enter"><Patch decorative /></a>
@@ -95,18 +118,37 @@ const keyMask = (await getImage({ src: roofCut, width: 900, format: 'webp' })).s
   </section>
 
   <section id="live" class="gig" data-arch data-theme="ember" data-place="crowd" data-gig>
-    <p class="gig-word gothic" data-letters>{next ? next.name : `Booking ${Number(year) + 1}`}</p>
     <div class="gig-him" data-float="1.2"><Image src={prayCut} alt="Dave The Oracle, eyes closed, hands together" widths={[600, 840]} sizes="80vh" quality={88} /></div>
-    <div class="gig-text pad">
-      {next ? <p class="body">{date(next.date)}. {next.venue}, {next.city}.</p> : <p class="body">Open for concerts, festivals and private events in Nigeria and abroad.</p>}
-      {last && !next && <p>Most recently on the bill at {last.name}, {last.city}, {date(last.date)}.</p>}
-      <div class="acts">{next?.tickets && <a class="btn" href={next.tickets} target="_blank" rel="noopener" data-magnet>Get tickets</a>}<a class:list={['btn', next?.tickets && 'quiet']} href="/shows" data-magnet>Choose a date</a></div>
+    <div class="gig-in pad">
+      <h2 class:list={['gig-word gothic', next && 'long']} data-letters>{next ? next.name : `Booking ${season}`}</h2>
+      <div class="gig-text">
+        {next ? <p class="body">{date(next.date)}. {next.venue}, {next.city}.</p> : <p class="body">Open for concerts, festivals and private events in Nigeria and abroad.</p>}
+        {last && !next && <p>Most recently on the bill at {last.name}, {last.city}, {date(last.date)}.</p>}
+      </div>
+      <div class="gig-when"><h3>{next ? 'Book another date' : 'Pick a month'}</h3><ul>{months.map((m) => <li><a href={`/shows?month=${m.id}#cal`} aria-label={`See dates in ${m.full}`}>{m.short}</a></li>)}</ul></div>
+      <div class="acts">{next?.tickets && <a class="btn" href={next.tickets} target="_blank" rel="noopener" data-magnet>Get tickets</a>}<a class:list={['btn', next?.tickets && 'quiet']} href="/contact?for=shows" data-magnet>Send a booking enquiry</a></div>
     </div>
   </section>
+
 
   <section id="work" class="ways pad" data-arch data-theme="night" data-place="shore">
     <Head>Work with Dave</Head>
     <ul>{C.map((c) => <li><a href={`/contact?for=${c.id}`}><span>{c.name}</span><span>{c.line}</span></a></li>)}</ul>
   </section>
-  <section class="credits" data-theme="night" aria-label="Credits"><dl data-credits>{credits.filter(([, n]) => n.length).map(([k, n]) => <div><dt>{k}</dt><dd>{n.map((x) => <span>{x}</span>)}</dd></div>)}</dl></section>
+  {/* The end credits. The name in the middle of the screen is lit, and the records that person is on are dealt out beside it. */}
+  <section id="credits" class="credits" data-arch data-theme="thread" data-place="dusk" data-credits>
+    <div class="cr-side">
+      <Head class="cr-title">Credits</Head>
+      <div class="cr-deck" aria-hidden="true">
+        <div class="cr-card cr-him" data-card="him"><Image src={pray} alt="" widths={[600, 900]} sizes="(min-width: 760px) 30vw, 50vw" /></div>
+        <div class="cr-card cr-patch" data-card="patch"><Image src={patch} alt="" widths={[600, 900]} sizes="(min-width: 760px) 36vw, 70vw" /></div>
+        {dealt.map((r) => <div class:list={['cr-card', !hasArt(r) && 'cr-spot']} data-card={r.id}>{hasArt(r) ? <Sleeve release={r} sizes="(min-width: 760px) 26vw, 44vw" /> : <OfficialCover release={r} wait />}</div>)}
+      </div>
+      <div class="cr-notes">{people.map((p, i) => <p class:list={[i === 0 && 'on']} data-note inert={i !== 0}>{p.links.map(([t, u]) => <a class="link" href={u}>{t}</a>)}</p>)}</div>
+    </div>
+    <div class="cr-roll">
+      {credits.map(([role, who]) => <div class="cr-group"><h3>{role}</h3><ul>{who.map((p) => <li><button data-credit={p.cards.join(' ')} aria-pressed={p === people[0] ? 'true' : 'false'}><b>{p.name}</b><span>{p.what}</span></button></li>)}</ul></div>)}
+      <p class="cr-end">Previews and album art provided courtesy of iTunes.</p>
+    </div>
+  </section>
 </Base>

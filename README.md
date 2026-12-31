@@ -73,6 +73,7 @@ The biography is in `src/lib/bio.ts`, and the milestones are in `src/pages/about
 
 - `src/scripts/film.ts` holds the opening, the eyelids, the dark room, the ring of records, the films and the chapters.
 - `src/scripts/booth.ts` draws the studio photograph as moving dots, `air.ts` the lights and embers on the roof.
+- `src/styles/phone.css` holds everything for phones (760px and below): the bar at the bottom, the swiped records and the shorter scenes. Desktop styles stay in `main.css`.
 - `src/scripts/patch.ts` lights the 20s patch as thread.
 - A section takes its colours from `data-theme`: `night`, `prayer`, `pale`, `ember`, `black` or `thread`. They are set at the top of `src/styles/main.css`.
 - `src/scripts/score.ts` is the score.

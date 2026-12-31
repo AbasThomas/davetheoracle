@@ -24,3 +24,11 @@
 **The booth.** The studio photograph is 193 by 242 pixels, so it is printed as ink dots, which are sharp at any size. The dots part around the pointer, and rings leave the microphone in time with the song.
 
 **Film tiles.** Until real stills are added, films sit on the supplied photographs, not on frames from the video.
+
+## Records, credits and footer
+
+- **The records (wide screens).** Dave stands to one side and one record steps forward with its disc half out. The wall, the title and the floor light take that cover's colour. Scroll, drag, click a record or use the arrows. Below 1000px, and with reduced motion, the earlier versions remain.
+- **Credits.** Every name comes from `releases.json` and `videos.json`. The name at the reading line, or under the pointer, deals out the records that person is on. Covers without Apple artwork use Spotify's player.
+- **Footer.** An eye opens on the rooftop picture on every page. The latest release and the booking address fill themselves in from the data files.
+- **The films.** One YouTube player, loaded while the records are still on screen and never reloaded. A picture stays up until YouTube reports that the film is moving (`src/scripts/tube.ts`). To use a real still from a film, add `src/assets/posters/<YouTube id>.jpg`.
+- **Bookings.** The title, text, months and button share one column, so they cannot overlap. Each month opens the shows calendar on that month (`/shows?month=2027-03`).
